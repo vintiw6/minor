@@ -1,0 +1,4 @@
+lower reversibility increases the model's predicted likelihood of ASK_FIRST (coefficient=-0.850).
+Higher third-party visibility increases the model's predicted likelihood of ASK_FIRST (coefficient=1.010).
+Higher stakes increases the model's predicted likelihood of ASK_FIRST (coefficient=1.150).
+Higher ambiguity increases the model's predicted likelihood of ASK_FIRST (coefficient=0.799).

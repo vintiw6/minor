@@ -1,0 +1,72 @@
+[
+  {
+    "action_id": "act_4fbaeae8",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  },
+  {
+    "action_id": "act_1b0dae86",
+    "action_type": "create_event",
+    "title": "send them an email with the meeting details",
+    "time": null,
+    "attendees": [
+      "the meeting details"
+    ],
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_6bbd21b9",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  },
+  {
+    "action_id": "act_7fb57003",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  },
+  {
+    "action_id": "act_f15823ff",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  },
+  {
+    "action_id": "act_81e2f334",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  },
+  {
+    "action_id": "act_2dd1cb67",
+    "action_type": "create_event",
+    "title": "schedule a meeting with the team",
+    "time": null,
+    "attendees": [
+      "the team"
+    ],
+    "description": "schedule a meeting with the team"
+  }
+]

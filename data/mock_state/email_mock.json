@@ -1,0 +1,42 @@
+[
+  {
+    "action_id": "act_2c0f7c0d",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_b459e772",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_eace58e0",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_21cca2bc",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  }
+]

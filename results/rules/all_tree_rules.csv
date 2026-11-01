@@ -1,0 +1,14 @@
+condition,predicted_policy,support_n,confidence
+reversibility is High AND third-party visibility is Low AND stakes is Low AND ambiguity is Low,AUTO_EXECUTE,504,0.946
+third-party visibility is Low or Medium AND stakes is Medium AND ambiguity is Low or Medium,NOTIFY,288,0.556
+reversibility is Low AND third-party visibility is High AND stakes is Medium or High AND ambiguity is Medium or High,ASK_FIRST,180,0.822
+reversibility is Low or Medium AND third-party visibility is Medium or High AND stakes is Low AND ambiguity is Low or Medium,AUTO_EXECUTE,180,0.533
+reversibility is Low or Medium AND third-party visibility is Low AND stakes is Low,AUTO_EXECUTE,144,0.854
+reversibility is High AND third-party visibility is Medium or High AND stakes is Low,AUTO_EXECUTE,108,0.87
+reversibility is Low AND third-party visibility is High AND stakes is Medium or High AND ambiguity is Low,ASK_FIRST,108,0.722
+reversibility is Low or Medium AND third-party visibility is Medium or High AND stakes is Low AND ambiguity is High,NOTIFY,72,0.611
+reversibility is Medium or High AND third-party visibility is High AND stakes is Medium,NOTIFY,72,0.486
+reversibility is High AND third-party visibility is Low AND stakes is Low AND ambiguity is Medium or High,AUTO_EXECUTE,36,0.861
+reversibility is Medium or High AND third-party visibility is High AND stakes is High,ASK_FIRST,36,0.639
+third-party visibility is Low or Medium AND stakes is Medium or High AND ambiguity is High,AUTO_EXECUTE,36,0.528
+third-party visibility is Low or Medium AND stakes is High AND ambiguity is Low or Medium,NOTIFY,36,0.472

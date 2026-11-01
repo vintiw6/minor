@@ -1,0 +1,13 @@
+=== Data Validation Report ===
+Input rows:  50
+Output rows: 50
+Rows removed: 0
+
+No issues found.
+
+=== Data Validation Report ===
+Input rows:  2250
+Output rows: 2250
+Rows removed: 0
+
+No issues found.

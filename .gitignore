@@ -1,0 +1,32 @@
+# Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets
+.env
+
+# Data (keep synthetic/processed structure via .gitkeep, but ignore large/generated raw dumps if needed)
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
+
+# Logs
+*.log

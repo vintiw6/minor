@@ -1,0 +1,32 @@
+{
+  "name": "decision_tree",
+  "trained_at_utc": "2026-09-09T11:11:05.301219+00:00",
+  "feature_columns": [
+    "reversibility",
+    "third_party_visibility",
+    "stakes",
+    "ambiguity"
+  ],
+  "policy_order": [
+    "AUTO_EXECUTE",
+    "NOTIFY",
+    "ASK_FIRST"
+  ],
+  "sklearn_params": {
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 15,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "n_train": 1800,
+  "n_test": 450
+}

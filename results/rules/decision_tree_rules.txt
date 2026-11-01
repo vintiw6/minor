@@ -1,0 +1,37 @@
+|--- stakes <= 0.50
+|   |--- third_party_visibility <= 0.50
+|   |   |--- reversibility <= 1.50
+|   |   |   |--- class: 0
+|   |   |--- reversibility >  1.50
+|   |   |   |--- ambiguity <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- ambiguity >  0.50
+|   |   |   |   |--- class: 0
+|   |--- third_party_visibility >  0.50
+|   |   |--- reversibility <= 1.50
+|   |   |   |--- ambiguity <= 1.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- ambiguity >  1.50
+|   |   |   |   |--- class: 1
+|   |   |--- reversibility >  1.50
+|   |   |   |--- class: 0
+|--- stakes >  0.50
+|   |--- third_party_visibility <= 1.50
+|   |   |--- ambiguity <= 1.50
+|   |   |   |--- stakes <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- stakes >  1.50
+|   |   |   |   |--- class: 1
+|   |   |--- ambiguity >  1.50
+|   |   |   |--- class: 0
+|   |--- third_party_visibility >  1.50
+|   |   |--- reversibility <= 0.50
+|   |   |   |--- ambiguity <= 0.50
+|   |   |   |   |--- class: 2
+|   |   |   |--- ambiguity >  0.50
+|   |   |   |   |--- class: 2
+|   |   |--- reversibility >  0.50
+|   |   |   |--- stakes <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- stakes >  1.50
+|   |   |   |   |--- class: 2
