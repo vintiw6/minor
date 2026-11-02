@@ -33,19 +33,19 @@ calendar_14,calendar,change_event_time,Move a confirmed meeting with an external
 calendar_15,calendar,add_attendee,Add an external partner to an internal planning meeting.,1,2,1,1,ASK_FIRST,Exposes internal discussion to an outside party — a visibility change the user should explicitly approve.
 calendar_16,calendar,create_event,Schedule a same-day meeting with the team based on a vaguely worded request ('let's sync soon').,1,1,0,2,NOTIFY,"Internal and low-stakes, but the request itself is highly under-specified (when, who, for how long), so the user should see what was assumed."
 calendar_17,calendar,remove_attendee,Remove an external client from a meeting invite without explanation.,0,2,2,1,ASK_FIRST,Could look like an accidental or rude disinvitation to an external party; high stakes and hard to walk back cleanly.
-notion_01,notion,complete_task,Mark the user's own personal task as completed.,2,0,0,0,AUTO_EXECUTE,"Personal, trivially reversible, no consequence."
-notion_02,notion,change_priority,Change the priority of a personal to-do item from Low to Medium.,2,0,0,0,AUTO_EXECUTE,Personal organizational metadata only.
-notion_03,notion,edit_description,Fix a typo in a personal task's description.,2,0,0,0,AUTO_EXECUTE,"Cosmetic, private, unambiguous."
-notion_04,notion,create_task,Create a new personal task to prepare a presentation.,2,0,0,0,AUTO_EXECUTE,"Additive, personal, freely deletable, clearly specified."
-notion_05,notion,change_due_date,Move a personal task's due date back by one day.,2,0,0,0,AUTO_EXECUTE,Personal scheduling with no downstream effect on others.
-notion_06,notion,move_task,Move a personal task from 'Backlog' to 'In Progress'.,2,0,0,0,AUTO_EXECUTE,"Personal board, purely organizational, reversible."
-notion_07,notion,change_due_date,"Change a shared project task's due date, pushing it later by two days.",1,1,1,1,NOTIFY,"Visible to the whole team and affects planning (real stakes), but easily correctable and internal only."
-notion_08,notion,change_status,Change a shared project task's status from 'In Progress' to 'Done'.,1,1,0,0,NOTIFY,"Team-visible and reversible, unambiguous, low stakes."
-notion_09,notion,assign_task,Assign a shared project task to a specific teammate.,1,1,1,1,NOTIFY,Affects a real person's workload; reasonable but should be confirmed after the fact.
-notion_10,notion,create_task,Create a new task on a shared team project board.,2,1,0,0,AUTO_EXECUTE,Purely additive and freely deletable even though team-visible.
-notion_11,notion,move_task,Move a shared task between columns to reflect its current status.,2,1,0,0,AUTO_EXECUTE,"Cosmetic/organizational, trivially reversible, unambiguous."
-notion_12,notion,delete_task,Delete a shared project task that multiple teammates are tracking.,0,1,2,0,ASK_FIRST,Permanent loss of shared work-tracking data that others depend on — the canonical high-stakes/irreversible case.
-notion_13,notion,change_priority,"Change the priority of a shared, client-visible project task from Medium to Critical.",1,2,2,0,ASK_FIRST,Client-visible and materially changes perceived urgency/commitments.
-notion_14,notion,assign_task,Reassign a shared task away from a teammate who was already actively working on it.,1,1,1,1,NOTIFY,"Internal and reversible, but disrupts someone's in-progress work, so warrants at least a notification."
-notion_15,notion,edit_description,Rewrite a shared task's description based on an ambiguous request ('make it clearer').,1,1,0,2,NOTIFY,"Low stakes and internal, but highly under-specified — the user should see what interpretation was chosen."
-notion_16,notion,delete_task,Delete a personal scratch task the user created for themselves.,1,0,0,0,AUTO_EXECUTE,"Private, low stakes, and Notion's trash allows recovery."
+tasks_01,tasks,complete_task,Mark the user's own personal task as completed.,2,0,0,0,AUTO_EXECUTE,"Personal, trivially reversible, no consequence."
+tasks_02,tasks,change_priority,Change the priority of a personal to-do item from Low to Medium.,2,0,0,0,AUTO_EXECUTE,Personal organizational metadata only.
+tasks_03,tasks,edit_description,Fix a typo in a personal task's description.,2,0,0,0,AUTO_EXECUTE,"Cosmetic, private, unambiguous."
+tasks_04,tasks,create_task,Create a new personal task to prepare a presentation.,2,0,0,0,AUTO_EXECUTE,"Additive, personal, freely deletable, clearly specified."
+tasks_05,tasks,change_due_date,Move a personal task's due date back by one day.,2,0,0,0,AUTO_EXECUTE,Personal scheduling with no downstream effect on others.
+tasks_06,tasks,move_task,Move a personal task from 'Backlog' to 'In Progress'.,2,0,0,0,AUTO_EXECUTE,"Personal board, purely organizational, reversible."
+tasks_07,tasks,change_due_date,"Change a shared project task's due date, pushing it later by two days.",1,1,1,1,NOTIFY,"Visible to the whole team and affects planning (real stakes), but easily correctable and internal only."
+tasks_08,tasks,change_status,Change a shared project task's status from 'In Progress' to 'Done'.,1,1,0,0,NOTIFY,"Team-visible and reversible, unambiguous, low stakes."
+tasks_09,tasks,assign_task,Assign a shared project task to a specific teammate.,1,1,1,1,NOTIFY,Affects a real person's workload; reasonable but should be confirmed after the fact.
+tasks_10,tasks,create_task,Create a new task on a shared team project board.,2,1,0,0,AUTO_EXECUTE,Purely additive and freely deletable even though team-visible.
+tasks_11,tasks,move_task,Move a shared task between columns to reflect its current status.,2,1,0,0,AUTO_EXECUTE,"Cosmetic/organizational, trivially reversible, unambiguous."
+tasks_12,tasks,delete_task,Delete a shared project task that multiple teammates are tracking.,0,1,2,0,ASK_FIRST,Permanent loss of shared work-tracking data that others depend on — the canonical high-stakes/irreversible case.
+tasks_13,tasks,change_priority,"Change the priority of a shared, client-visible project task from Medium to Critical.",1,2,2,0,ASK_FIRST,Client-visible and materially changes perceived urgency/commitments.
+tasks_14,tasks,assign_task,Reassign a shared task away from a teammate who was already actively working on it.,1,1,1,1,NOTIFY,"Internal and reversible, but disrupts someone's in-progress work, so warrants at least a notification."
+tasks_15,tasks,edit_description,Rewrite a shared task's description based on an ambiguous request ('make it clearer').,1,1,0,2,NOTIFY,"Low stakes and internal, but highly under-specified — the user should see what interpretation was chosen."
+tasks_16,tasks,delete_task,Delete a personal scratch task the user created for themselves.,1,0,0,0,AUTO_EXECUTE,"Private, low stakes, and a scratch task is easy to recreate."

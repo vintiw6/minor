@@ -1,4 +1,4 @@
-"""Mock Notion (task tracker) integration — no credentials needed."""
+"""Mock Google Tasks integration — no credentials needed."""
 from __future__ import annotations
 
 from src.agent.action import AgentAction
@@ -6,11 +6,11 @@ from src.integrations.base import BaseTaskIntegration, ExecutionResult
 from src.integrations.mock_store import MockStore
 
 
-class MockNotionIntegration(BaseTaskIntegration):
+class MockTasksIntegration(BaseTaskIntegration):
     mode = "mock"
 
     def __init__(self):
-        self.store = MockStore("notion_mock")
+        self.store = MockStore("tasks_mock")
 
     def execute(self, action: AgentAction) -> ExecutionResult:
         params = action.parameters
@@ -38,11 +38,11 @@ class MockNotionIntegration(BaseTaskIntegration):
             "edit_description": "Edited description of task",
         }.get(action.action_type, "Updated task")
 
-        message = f"[MOCK NOTION] {verb} — {action.description}"
+        message = f"[MOCK TASKS] {verb} — {action.description}"
         return ExecutionResult(
             success=True,
             action_id=action.action_id,
-            application="notion",
+            application="tasks",
             action_type=action.action_type,
             message=message,
             mode=self.mode,

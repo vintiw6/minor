@@ -12,7 +12,7 @@ policy_preference  AUTO_EXECUTE  NOTIFY  ASK_FIRST
 application                                       
 calendar                  0.485   0.299      0.216
 email                     0.494   0.246      0.260
-notion                    0.611   0.265      0.124
+tasks                     0.611   0.265      0.124
 
 Mean policy index (0=Auto,1=Notify,2=Ask) by feature level:
 level                       0      1      2

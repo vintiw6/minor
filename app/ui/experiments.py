@@ -27,7 +27,7 @@ def render():
 
     summary = pd.read_csv(summary_path, index_col=0)
     st.subheader("Baseline vs. Learned Policy")
-    st.dataframe(summary.round(3), use_container_width=True)
+    st.dataframe(summary.round(3), width="stretch")
 
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -44,10 +44,10 @@ def render():
     if comparison_path.exists():
         st.subheader("Model Comparison (Logistic Regression vs Decision Tree)")
         comparison = pd.read_csv(comparison_path, index_col=0)
-        st.dataframe(comparison.round(3), use_container_width=True)
+        st.dataframe(comparison.round(3), width="stretch")
 
     cross_app_path = settings.tables_dir / "cross_app_leave_one_out.csv"
     if cross_app_path.exists():
         st.subheader("Cross-App Generalization (leave-one-application-out)")
         cross_app = pd.read_csv(cross_app_path)
-        st.dataframe(cross_app.round(3), use_container_width=True)
+        st.dataframe(cross_app.round(3), width="stretch")

@@ -131,6 +131,51 @@ def load_real_preferences(path: str | Path) -> pd.DataFrame:
     return df
 
 
+# Real-participant files in data/raw/ that feed training (both long format:
+# one row per participant x action). Google Forms exports are converted into
+# google_forms_responses.csv by `python run.py import-forms <export.csv>`.
+REAL_DATA_FILES = ["preference_study_responses.csv", "google_forms_responses.csv"]
+
+
+def load_all_real_preferences() -> pd.DataFrame:
+    """Every real response collected so far (in-app study + imported Google Forms)."""
+    from config import settings
+
+    frames = []
+    for name in REAL_DATA_FILES:
+        path = settings.raw_data_dir / name
+        if path.exists() and path.stat().st_size > 0:
+            df = load_real_preferences(path)
+            if len(df):
+                frames.append(df)
+    if not frames:
+        return pd.DataFrame(columns=["participant_id", "action_id", "policy_preference", "reasoning",
+                                     "timestamp", "source"])
+    out = pd.concat(frames, ignore_index=True)
+    out["participant_id"] = out["participant_id"].astype(str)
+    return out
+
+
+def load_training_preferences(mode: str | None = None) -> pd.DataFrame:
+    """The preference data the models learn from, per settings.training_data."""
+    from config import settings
+
+    mode = (mode or settings.training_data).lower()
+    frames = []
+    if mode in ("both", "synthetic"):
+        frames.append(load_synthetic_preferences())
+    if mode in ("both", "real"):
+        real = load_all_real_preferences()
+        if mode == "real" and real.empty:
+            raise ValueError("TRAINING_DATA=real but there are no real responses in data/raw/ yet. "
+                             "Import some with: python run.py import-forms <export.csv>")
+        if len(real):
+            frames.append(real)
+    out = pd.concat(frames, ignore_index=True)
+    out["participant_id"] = out["participant_id"].astype(str)
+    return out
+
+
 def build_modeling_dataset(preferences_df: pd.DataFrame, actions_df: pd.DataFrame) -> pd.DataFrame:
     """Merges validated preferences with action features into one modeling
     table: one row per (participant, action) response with feature columns.
@@ -151,7 +196,7 @@ def main() -> None:
     from src.data.validation import validate_actions, validate_preferences
 
     actions_df = load_actions()
-    prefs_df = load_synthetic_preferences()
+    prefs_df = load_training_preferences()
 
     validate_actions(actions_df)
     clean_prefs, _ = validate_preferences(prefs_df, actions_df)

@@ -13,10 +13,10 @@ requirements gave latitude, rather than pausing to ask. Recorded here.
   `ambiguity`. This is deliberate: the central research question (Section 17
   / synopsis Objective 2) is whether an app-agnostic boundary generalizes
   across apps, which would be undermined if the model could just memorize
-  "if application == notion, be more lenient." `application` is still used
+  "if application == tasks, be more lenient." `application` is still used
   for grouping/splitting during evaluation. See
   `src/features/encoding.py` docstring.
-- **50 hand-designed actions** (17 email / 17 calendar / 16 Notion),
+- **50 hand-designed actions** (17 email / 17 calendar / 16 Google Tasks),
   within the 40–60 range requested. Each has a documented `reasoning`
   string justifying its feature values (`src/data/actions.py`).
 - **Participant-aware train/test split** (`GroupShuffleSplit` on
@@ -72,14 +72,18 @@ requirements gave latitude, rather than pausing to ask. Recorded here.
 
 ## Integrations
 
-- **Real mode implemented for Notion only** (Section 23), since it's the
-  one application the spec designates as "the real task-tracker
-  integration." Email and calendar stay mock-only in this build, per
-  Section 24's instruction that OAuth must never block the rest of the
-  project — real email/calendar integration is a documented, structurally
-  supported extension point (`BaseEmailIntegration` /
-  `BaseCalendarIntegration`) rather than something stubbed to *look*
-  implemented.
+- **Real mode uses Google for all three apps** (Gmail, Google Calendar,
+  Google Tasks), which replaced Notion as the task tracker. Google Keep
+  was considered but its API is only available to Google Workspace
+  accounts. One OAuth sign-in (`python run.py google-auth`) covers all
+  three; the token lives in `secrets/` (git-ignored).
+- **Gmail is drafts-only.** Email is the least reversible action in the
+  set, so even after the policy says AUTO_EXECUTE or the user confirms,
+  the real integration saves a draft and the user presses Send.
+- **Calendar invites aren't emailed** (`sendUpdates="none"`), and only
+  attendees given as email addresses are added as guests.
+- **Google Tasks has no priority/assignee fields**; those actions append a
+  line to the task's notes instead of failing.
 - Mock integrations persist their simulated mailbox/calendar/task-board
   state to small JSON files under `data/mock_state/` (gitignored is not
   applied — kept for demo reproducibility) so a Streamlit demo session's
@@ -106,3 +110,17 @@ requirements gave latitude, rather than pausing to ask. Recorded here.
   `tests/conftest.py` fixture that trains small models into a `tmp_path`
   so tests never depend on `models/` already being populated from a prior
   `python run.py train` run.
+
+## Request understanding (Gemini planner)
+
+- **Gemini interprets, the learned policy decides.** The LLM only maps a
+  request to catalogued actions and fills in parameters plus the same three
+  risk flags the keyword planner sets (external / under-specified /
+  irreversible). Feature estimation and the AUTO / NOTIFY / ASK decision are
+  unchanged, so the research model remains the thing being evaluated.
+- **Constrained output.** `action_type` is an enum of the catalog's 29 types;
+  invalid items are dropped and an empty/failed answer falls back to the
+  keyword planner, so the agent never silently does nothing.
+- **Reproducibility.** Experiments should run with `PLANNER=keyword`; the
+  Gemini planner is for the interactive demo. Temperature is 0.
+- **Privacy.** With a key set, typed requests are sent to Google's Gemini API.

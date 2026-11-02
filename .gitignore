@@ -8,6 +8,7 @@ __pycache__/
 
 # Secrets
 .env
+secrets/
 
 # Data (keep synthetic/processed structure via .gitkeep, but ignore large/generated raw dumps if needed)
 *.ipynb_checkpoints

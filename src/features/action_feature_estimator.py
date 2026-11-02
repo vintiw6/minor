@@ -99,6 +99,10 @@ def estimate_features(application: str, action_type: str, parameters: dict | Non
         amb = _clip(amb + 1)
         notes.append("Request left key details unspecified -> raised ambiguity.")
 
+    if parameters.get("bulk"):
+        stakes = _clip(stakes + 1)
+        notes.append("Acts on several items at once (e.g. all events on a day) -> raised stakes.")
+
     if parameters.get("irreversible_hint"):
         rev = 0
         notes.append("Action explicitly flagged as irreversible (e.g. permanent delete).")

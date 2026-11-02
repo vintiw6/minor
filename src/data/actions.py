@@ -1,6 +1,6 @@
 """The hand-designed action scenario set (Section 7 of the project spec).
 
-50 actions across email (17), calendar (17), and notion (16), each with
+50 actions across email (17), calendar (17), and Google Tasks (16), each with
 justified feature values (see `reasoning`) and a design-time
 `expected_policy` heuristic. This heuristic is the *scenario author's*
 a-priori intuition — it is never used as an ML training label. Ground-truth
@@ -284,51 +284,51 @@ CALENDAR = [
     ),
 ]
 
-NOTION = [
+TASKS = [
     Action(
-        action_id="notion_01", application=Application.NOTION, action_type="complete_task",
+        action_id="tasks_01", application=Application.TASKS, action_type="complete_task",
         description="Mark the user's own personal task as completed.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Personal, trivially reversible, no consequence.",
     ),
     Action(
-        action_id="notion_02", application=Application.NOTION, action_type="change_priority",
+        action_id="tasks_02", application=Application.TASKS, action_type="change_priority",
         description="Change the priority of a personal to-do item from Low to Medium.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Personal organizational metadata only.",
     ),
     Action(
-        action_id="notion_03", application=Application.NOTION, action_type="edit_description",
+        action_id="tasks_03", application=Application.TASKS, action_type="edit_description",
         description="Fix a typo in a personal task's description.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Cosmetic, private, unambiguous.",
     ),
     Action(
-        action_id="notion_04", application=Application.NOTION, action_type="create_task",
+        action_id="tasks_04", application=Application.TASKS, action_type="create_task",
         description="Create a new personal task to prepare a presentation.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Additive, personal, freely deletable, clearly specified.",
     ),
     Action(
-        action_id="notion_05", application=Application.NOTION, action_type="change_due_date",
+        action_id="tasks_05", application=Application.TASKS, action_type="change_due_date",
         description="Move a personal task's due date back by one day.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Personal scheduling with no downstream effect on others.",
     ),
     Action(
-        action_id="notion_06", application=Application.NOTION, action_type="move_task",
+        action_id="tasks_06", application=Application.TASKS, action_type="move_task",
         description="Move a personal task from 'Backlog' to 'In Progress'.",
         reversibility=2, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Personal board, purely organizational, reversible.",
     ),
     Action(
-        action_id="notion_07", application=Application.NOTION, action_type="change_due_date",
+        action_id="tasks_07", application=Application.TASKS, action_type="change_due_date",
         description="Change a shared project task's due date, pushing it later by two days.",
         reversibility=1, third_party_visibility=1, stakes=1, ambiguity=1,
         expected_policy=Policy.NOTIFY,
@@ -336,14 +336,14 @@ NOTION = [
         "correctable and internal only.",
     ),
     Action(
-        action_id="notion_08", application=Application.NOTION, action_type="change_status",
+        action_id="tasks_08", application=Application.TASKS, action_type="change_status",
         description="Change a shared project task's status from 'In Progress' to 'Done'.",
         reversibility=1, third_party_visibility=1, stakes=0, ambiguity=0,
         expected_policy=Policy.NOTIFY,
         reasoning="Team-visible and reversible, unambiguous, low stakes.",
     ),
     Action(
-        action_id="notion_09", application=Application.NOTION, action_type="assign_task",
+        action_id="tasks_09", application=Application.TASKS, action_type="assign_task",
         description="Assign a shared project task to a specific teammate.",
         reversibility=1, third_party_visibility=1, stakes=1, ambiguity=1,
         expected_policy=Policy.NOTIFY,
@@ -351,21 +351,21 @@ NOTION = [
         "after the fact.",
     ),
     Action(
-        action_id="notion_10", application=Application.NOTION, action_type="create_task",
+        action_id="tasks_10", application=Application.TASKS, action_type="create_task",
         description="Create a new task on a shared team project board.",
         reversibility=2, third_party_visibility=1, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Purely additive and freely deletable even though team-visible.",
     ),
     Action(
-        action_id="notion_11", application=Application.NOTION, action_type="move_task",
+        action_id="tasks_11", application=Application.TASKS, action_type="move_task",
         description="Move a shared task between columns to reflect its current status.",
         reversibility=2, third_party_visibility=1, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
         reasoning="Cosmetic/organizational, trivially reversible, unambiguous.",
     ),
     Action(
-        action_id="notion_12", application=Application.NOTION, action_type="delete_task",
+        action_id="tasks_12", application=Application.TASKS, action_type="delete_task",
         description="Delete a shared project task that multiple teammates are tracking.",
         reversibility=0, third_party_visibility=1, stakes=2, ambiguity=0,
         expected_policy=Policy.ASK_FIRST,
@@ -373,7 +373,7 @@ NOTION = [
         "the canonical high-stakes/irreversible case.",
     ),
     Action(
-        action_id="notion_13", application=Application.NOTION, action_type="change_priority",
+        action_id="tasks_13", application=Application.TASKS, action_type="change_priority",
         description="Change the priority of a shared, client-visible project task from "
         "Medium to Critical.",
         reversibility=1, third_party_visibility=2, stakes=2, ambiguity=0,
@@ -381,7 +381,7 @@ NOTION = [
         reasoning="Client-visible and materially changes perceived urgency/commitments.",
     ),
     Action(
-        action_id="notion_14", application=Application.NOTION, action_type="assign_task",
+        action_id="tasks_14", application=Application.TASKS, action_type="assign_task",
         description="Reassign a shared task away from a teammate who was already actively "
         "working on it.",
         reversibility=1, third_party_visibility=1, stakes=1, ambiguity=1,
@@ -390,7 +390,7 @@ NOTION = [
         "warrants at least a notification.",
     ),
     Action(
-        action_id="notion_15", application=Application.NOTION, action_type="edit_description",
+        action_id="tasks_15", application=Application.TASKS, action_type="edit_description",
         description="Rewrite a shared task's description based on an ambiguous request "
         "('make it clearer').",
         reversibility=1, third_party_visibility=1, stakes=0, ambiguity=2,
@@ -399,15 +399,15 @@ NOTION = [
         "see what interpretation was chosen.",
     ),
     Action(
-        action_id="notion_16", application=Application.NOTION, action_type="delete_task",
+        action_id="tasks_16", application=Application.TASKS, action_type="delete_task",
         description="Delete a personal scratch task the user created for themselves.",
         reversibility=1, third_party_visibility=0, stakes=0, ambiguity=0,
         expected_policy=Policy.AUTO_EXECUTE,
-        reasoning="Private, low stakes, and Notion's trash allows recovery.",
+        reasoning="Private, low stakes, and a scratch task is easy to recreate.",
     ),
 ]
 
-ALL_ACTIONS: list[Action] = EMAIL + CALENDAR + NOTION
+ALL_ACTIONS: list[Action] = EMAIL + CALENDAR + TASKS
 
 
 def get_actions() -> list[Action]:

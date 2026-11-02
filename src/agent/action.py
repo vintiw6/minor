@@ -3,7 +3,7 @@
 Every integration converts its native operation into an `AgentAction`, and
 every planned action flows through this same shape regardless of which
 application it targets. This is what makes cross-app comparison possible:
-the policy engine and evaluation code never need to know that "notion" and
+the policy engine and evaluation code never need to know that "tasks" and
 "email" are different products, only that they produce `AgentAction`s with
 the same four fields.
 """
@@ -16,7 +16,7 @@ from typing import Any
 
 @dataclass
 class AgentAction:
-    application: str  # "email" | "calendar" | "notion"
+    application: str  # "email" | "calendar" | "tasks"
     action_type: str  # e.g. "send_email", "create_event", "create_task"
     description: str
     parameters: dict[str, Any] = field(default_factory=dict)

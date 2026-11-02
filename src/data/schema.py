@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field, field_validator
 class Application(str, Enum):
     EMAIL = "email"
     CALENDAR = "calendar"
-    NOTION = "notion"
+    TASKS = "tasks"  # Google Tasks (replaced Notion)
 
 
 class Policy(str, Enum):

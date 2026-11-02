@@ -44,12 +44,62 @@ class ActionTrace:
         }
 
 
+@dataclass
+class PlanInfo:
+    """How the last request was understood — shown to the user in the UI."""
+    planner: str  # "gemini" | "keyword"
+    model: str | None = None
+    fallback_reason: str | None = None  # why Gemini wasn't used, if it was supposed to be
+    not_understood: str | None = None   # Gemini's note on parts it couldn't map to an app
+    dropped: list | None = None         # Gemini actions rejected by validation
+
+
 class CrossAppAgent:
-    def __init__(self, policy_engine: PolicyEngine | None = None):
+    def __init__(self, policy_engine: PolicyEngine | None = None, llm_planner=None):
         self.policy_engine = policy_engine or PolicyEngine()
+        self._llm_planner = llm_planner
+        self.last_plan_info = PlanInfo(planner="keyword")
+
+    def _gemini(self):
+        from config import settings
+
+        if self._llm_planner is None and settings.use_gemini:
+            from src.agent.llm_planner import GeminiPlanner
+
+            self._llm_planner = GeminiPlanner(settings.gemini_api_key, settings.gemini_model,
+                                              timezone=settings.google_timezone,
+                                              fallback_models=settings.gemini_fallback_models)
+        return self._llm_planner
 
     def plan(self, request: str) -> list[AgentAction]:
-        return plan_request(request)
+        """Gemini when configured, keyword rules otherwise or if Gemini fails."""
+        llm = None
+        try:
+            llm = self._gemini()
+        except Exception as e:  # missing package, bad key format, ...
+            self.last_plan_info = PlanInfo(planner="keyword", fallback_reason=f"Gemini unavailable: {e}")
+            return plan_request(request)
+        if llm is None:
+            self.last_plan_info = PlanInfo(planner="keyword")
+            return plan_request(request)
+
+        try:
+            result = llm.plan(request)
+        except Exception as e:  # network, quota, invalid JSON, ...
+            self.last_plan_info = PlanInfo(planner="keyword", model=llm.model,
+                                           fallback_reason=f"Gemini call failed: {str(e)[:300]}")
+            return plan_request(request)
+
+        if not result.actions and not result.not_understood:
+            self.last_plan_info = PlanInfo(planner="keyword", model=llm.model,
+                                           fallback_reason="Gemini returned no usable actions",
+                                           dropped=result.dropped)
+            return plan_request(request)
+
+        self.last_plan_info = PlanInfo(planner="gemini", model=getattr(result, "model", None) or llm.model,
+                                       not_understood=result.not_understood,
+                                       dropped=result.dropped)
+        return result.actions
 
     def process(self, request: str) -> list[ActionTrace]:
         actions = self.plan(request)
@@ -93,8 +143,8 @@ class CrossAppAgent:
 
 def main() -> None:
     request = (
-        "Create a Notion task to prepare the presentation, "
-        "schedule a meeting with the team, "
+        "Create a task to prepare the presentation, "
+        "schedule a meeting with the team tomorrow at 3pm, "
         "and send them an email with the meeting details."
     )
     agent = CrossAppAgent()

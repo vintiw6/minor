@@ -9,7 +9,7 @@ def test_action_catalog_size_and_balance():
     actions = get_actions()
     assert 40 <= len(actions) <= 60
     apps = {a.application for a in actions}
-    assert apps == {Application.EMAIL, Application.CALENDAR, Application.NOTION}
+    assert apps == {Application.EMAIL, Application.CALENDAR, Application.TASKS}
 
 
 def test_action_ids_are_unique():

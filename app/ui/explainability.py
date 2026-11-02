@@ -22,7 +22,7 @@ def render():
         statements_path = settings.rules_dir / "logistic_regression_statements.txt"
         if coef_path.exists():
             st.subheader("Coefficients by policy class")
-            st.dataframe(pd.read_csv(coef_path), use_container_width=True)
+            st.dataframe(pd.read_csv(coef_path), width="stretch")
         if fig_path.exists():
             st.image(str(fig_path))
         if statements_path.exists():
@@ -39,7 +39,7 @@ def render():
         rules_path = settings.rules_dir / "decision_tree_rules.txt"
         if importance_path.exists():
             st.subheader("Feature importance")
-            st.dataframe(pd.read_csv(importance_path), use_container_width=True)
+            st.dataframe(pd.read_csv(importance_path), width="stretch")
         if tree_fig_path.exists():
             st.subheader("Tree diagram")
             st.image(str(tree_fig_path))

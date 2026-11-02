@@ -57,27 +57,44 @@ class Settings:
         "DEFAULT_MODEL", "logistic_regression"
     )  # type: ignore[assignment]
     confidence_threshold: float = _get_float("CONFIDENCE_THRESHOLD", 0.6)
+    # Which preference data the models learn from:
+    #   both      = synthetic + every real-participant file in data/raw/ (default)
+    #   real      = real participants only (needs enough responses)
+    #   synthetic = generated data only (the original pipeline demo)
+    training_data: Literal["both", "real", "synthetic"] = os.getenv("TRAINING_DATA", "both").lower()  # type: ignore[assignment]
     random_seed: int = int(os.getenv("RANDOM_SEED", "42"))
 
-    # ---- Notion ----
-    notion_api_key: str | None = os.getenv("NOTION_API_KEY") or None
-    notion_database_id: str | None = os.getenv("NOTION_DATABASE_ID") or None
-
-    # ---- Email / Calendar (optional real mode) ----
-    email_provider: str | None = os.getenv("EMAIL_PROVIDER") or None
-    email_client_id: str | None = os.getenv("EMAIL_CLIENT_ID") or None
-    email_client_secret: str | None = os.getenv("EMAIL_CLIENT_SECRET") or None
-    email_refresh_token: str | None = os.getenv("EMAIL_REFRESH_TOKEN") or None
-    email_address: str | None = os.getenv("EMAIL_ADDRESS") or None
-
-    calendar_provider: str | None = os.getenv("CALENDAR_PROVIDER") or None
-    calendar_client_id: str | None = os.getenv("CALENDAR_CLIENT_ID") or None
-    calendar_client_secret: str | None = os.getenv("CALENDAR_CLIENT_SECRET") or None
-    calendar_refresh_token: str | None = os.getenv("CALENDAR_REFRESH_TOKEN") or None
+    # ---- Planner: how the agent reads a request ----
+    # auto    = Gemini when GEMINI_API_KEY is set, keyword rules otherwise (default)
+    # gemini  = always try Gemini (falls back to keyword rules if a call fails)
+    # keyword = never call Gemini; deterministic rules only (reproducible)
+    planner: Literal["auto", "gemini", "keyword"] = os.getenv("PLANNER", "auto").lower()  # type: ignore[assignment]
+    gemini_api_key: str | None = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or None
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    # Tried in order when the main model is overloaded / unavailable for this key.
+    gemini_fallback_models: list[str] = [m.strip() for m in os.getenv(
+        "GEMINI_FALLBACK_MODELS", "gemini-flash-lite-latest,gemini-3.5-flash").split(",") if m.strip()]
 
     @property
-    def notion_configured(self) -> bool:
-        return bool(self.notion_api_key and self.notion_database_id)
+    def use_gemini(self) -> bool:
+        return self.planner != "keyword" and bool(self.gemini_api_key)
+
+    # ---- Google (Gmail drafts, Calendar, Tasks) — one OAuth sign-in for all three ----
+    # credentials file: OAuth "Desktop app" client downloaded from Google Cloud Console.
+    # token file: created by `python run.py google-auth` after you sign in once.
+    google_credentials_file: Path = PROJECT_ROOT / os.getenv("GOOGLE_CREDENTIALS_FILE", "secrets/google_credentials.json")
+    google_token_file: Path = PROJECT_ROOT / os.getenv("GOOGLE_TOKEN_FILE", "secrets/google_token.json")
+    google_calendar_id: str = os.getenv("GOOGLE_CALENDAR_ID", "primary")
+    google_tasklist_id: str = os.getenv("GOOGLE_TASKLIST_ID", "@default")
+    google_timezone: str = os.getenv("GOOGLE_TIMEZONE", "Asia/Kolkata")
+
+    @property
+    def google_configured(self) -> bool:
+        return self.google_token_file.exists()
+
+    @property
+    def use_real_google(self) -> bool:
+        return self.integration_mode == "real" and self.google_configured
 
     def ensure_dirs(self) -> None:
         for d in [

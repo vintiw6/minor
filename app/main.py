@@ -1,4 +1,9 @@
-"""Streamlit entry point. Run with:  streamlit run app/main.py"""
+"""Streamlit entry point. Run with:  python run.py app  (or streamlit run app/main.py)
+
+The agent is the home page; the research pages (dashboard, preference
+study, experiments, explainability) live in a separate "Research" section
+of the navigation.
+"""
 from __future__ import annotations
 
 import sys
@@ -12,24 +17,23 @@ import streamlit as st
 from app.ui import agent_console, dashboard, experiments, explainability, preference_study
 from config import settings
 
-st.set_page_config(page_title="Cross-App Task Delegation", page_icon="🤖", layout="wide")
+st.set_page_config(page_title="Agent", page_icon="🤖", layout="wide")
 
-PAGES = {
-    "Dashboard": dashboard,
-    "Preference Study": preference_study,
-    "Agent": agent_console,
-    "Experiments": experiments,
-    "Model Explainability": explainability,
-}
+agent_page = st.Page(agent_console.render, title="Agent", icon="🤖", url_path="agent", default=True)
+research_pages = [
+    st.Page(dashboard.render, title="Dashboard", icon="📊", url_path="dashboard"),
+    st.Page(preference_study.render, title="Preference Study", icon="📝", url_path="study"),
+    st.Page(experiments.render, title="Experiments", icon="🧪", url_path="experiments"),
+    st.Page(explainability.render, title="Model Explainability", icon="🔍", url_path="explainability"),
+]
 
-with st.sidebar:
-    st.title("Cross-App Delegation")
-    st.caption("Understanding user preferences for agentic task automation")
-    page_name = st.radio("Section", list(PAGES.keys()))
-    st.divider()
-    st.caption(f"Integration mode: **{settings.integration_mode}**")
-    st.caption(f"Default model: **{settings.default_model}**")
-    if settings.integration_mode == "real" and not settings.notion_configured:
-        st.caption("⚠️ Notion credentials not set — Notion actions will use the mock integration.")
+page = st.navigation({"": [agent_page], "Research": research_pages})
 
-PAGES[page_name].render()
+if page.title != agent_page.title:
+    with st.sidebar:
+        st.caption(f"Policy model: **{settings.default_model}**")
+        st.caption("Request understanding: **" + (f"Gemini ({settings.gemini_model})" if settings.use_gemini
+                                                    else "keyword rules") + "**")
+        st.caption(f"Integrations: **{'your Google account' if settings.use_real_google else 'practice (mock)'}**")
+
+page.run()

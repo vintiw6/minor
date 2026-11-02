@@ -2,7 +2,7 @@ from src.features.action_feature_estimator import estimate_features
 
 
 def test_estimate_features_returns_valid_levels():
-    est = estimate_features("notion", "create_task", {})
+    est = estimate_features("tasks", "create_task", {})
     for v in est.as_dict().values():
         assert v in (0, 1, 2)
 

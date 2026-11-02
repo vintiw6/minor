@@ -37,6 +37,10 @@ class MockCalendarIntegration(BaseCalendarIntegration):
         }.get(action.action_type, "Updated event")
 
         message = f"[MOCK CALENDAR] {verb} — {action.description}"
+        if params.get("all_matching"):
+            day = params.get("on_date") or "(no day given)"
+            kind = f" {params['title']}" if params.get("title") else ""
+            message = f"[MOCK CALENDAR] Cancelled all{kind} events on {day} — {action.description}"
         return ExecutionResult(
             success=True,
             action_id=action.action_id,

@@ -12,7 +12,7 @@ import pandas as pd
 import seaborn as sns
 
 from config import settings
-from src.data.loader import build_modeling_dataset, load_actions, load_synthetic_preferences
+from src.data.loader import build_modeling_dataset, load_actions, load_training_preferences
 from src.data.validation import validate_actions, validate_preferences
 from src.evaluation.metrics import classification_metrics, confusion_df, mean_confidence
 from src.features.encoding import to_X_y
@@ -22,7 +22,7 @@ from src.models.train import MODEL_REGISTRY, save_model, train_model
 
 def load_clean_modeling_dataset() -> pd.DataFrame:
     actions_df = load_actions()
-    prefs_df = load_synthetic_preferences()
+    prefs_df = load_training_preferences()
     validate_actions(actions_df)
     clean_prefs, _ = validate_preferences(prefs_df, actions_df)
     return build_modeling_dataset(clean_prefs, actions_df)

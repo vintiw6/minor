@@ -38,7 +38,7 @@ def render():
     if comparison_path.exists():
         st.subheader("Model performance (held-out test split)")
         comparison = pd.read_csv(comparison_path, index_col=0)
-        st.dataframe(comparison.round(3), use_container_width=True)
+        st.dataframe(comparison.round(3), width="stretch")
     else:
         st.info("Run `python run.py evaluate` to generate the model comparison table.")
 

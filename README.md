@@ -4,7 +4,110 @@
 Across Applications**
 
 B.Tech (Hons.) VII Semester Minor Project — CSVTU Bhilai, Dept. of CSE
-Vinayak Tiwari (CC7524) · Aditya Verma (CC7481) · Guide: Mrs. Divya Shukla
+Vinayak Tiwari (CC7524) · Aditya Verma (CC7481) · Janvi Baghel (CCxxxx) · Guide: Mrs. Divya Shukla
+
+---
+
+## At a glance
+
+An AI assistant that works across **Gmail, Google Calendar and Google
+Tasks**, and decides for each step whether to **just do it**, **do it and
+tell you**, or **ask you first**. That decision comes from an interpretable
+machine-learning model of user preferences. Building and testing that model
+is the research half of the project.
+
+**How a request is handled**
+
+```text
+"Remind me to pay rent by Friday, and ask Priya if she's free for lunch Thursday"
+   │
+   ├─ 1. Understand   Gemini (or offline keyword rules) splits it into steps:
+   │                  Tasks → create "Pay rent" (due Fri) · Gmail → email Priya
+   ├─ 2. Score risk   each step gets four features: reversibility,
+   │                  third-party visibility, stakes, ambiguity (Low/Med/High)
+   ├─ 3. Decide       the trained model picks AUTO_EXECUTE / NOTIFY / ASK_FIRST;
+   │                  low confidence (< 0.6) always falls back to ASK_FIRST
+   └─ 4. Act          safe steps run immediately; risky ones wait for Confirm
+```
+
+**What's in the project**
+
+| Part | What it does | Where |
+|---|---|---|
+| Agent app | Chat-style home page. Each step is shown as a card with what happened, what was understood and why; Confirm/Deny for risky steps | `app/ui/agent_console.py` |
+| Request understanding | **Gemini** (`gemini-3.1-flash-lite`, with backup models), validated against the action catalog; **keyword rules** as offline fallback | `src/agent/llm_planner.py`, `src/agent/planner.py` |
+| Google integrations | Real Gmail (**drafts only, never sends**), Calendar (guests never emailed; bulk "cancel all meetings on Nov 4" with a preview), Tasks. Mock versions when not signed in | `src/integrations/` |
+| Policy model | Logistic Regression + Decision Tree on the four features, with a confidence safety fallback | `src/models/`, `src/policy/` |
+| Data | 50 hand-designed scenarios; synthetic preferences for pipeline development; **real preferences** from the in-app study or a **Google Form** | `src/data/` |
+| Research outputs | EDA, model comparison, cross-app generalization, design rules, baseline experiment | `src/evaluation/`, `results/` |
+
+**Current status**
+
+- The models are trained on **synthetic data only** so far.
+- A **15-person Google Forms pilot** is ready to run: `run.py form` generates
+  the form and `run.py import-forms` imports the responses. Real answers are
+  then used automatically when you retrain (`TRAINING_DATA=both`).
+- Live Google mode and the Gemini planner both work. Both are optional; without
+  credentials everything runs offline in practice (mock) mode.
+- 110 automated tests (`pytest`).
+
+**Quick start**
+
+```bash
+pip install -r requirements.txt
+python run.py all          # build data, train models, run evaluations
+python run.py app          # open the app (Agent is the home page)
+```
+
+Optional: connect Google ([`docs/GOOGLE_SETUP.md`](docs/GOOGLE_SETUP.md)),
+add a Gemini key (`GEMINI_API_KEY` in `.env`), collect real data
+([`docs/GOOGLE_FORMS.md`](docs/GOOGLE_FORMS.md)).
+
+---
+
+## Workflow
+
+The project runs in two connected loops: a **research loop** that produces
+the policy model, and an **agent loop** that uses it on real requests.
+
+```mermaid
+flowchart LR
+    subgraph R["Research loop"]
+        A["50 scenarios<br/>(action catalog)"] --> B["Preferences<br/>synthetic + real"]
+        B --> C["Validate &<br/>build dataset"]
+        C --> D["Train models<br/>LR + Decision Tree"]
+        D --> E["Evaluate<br/>cross-app, rules,<br/>baselines"]
+        F["Google Form /<br/>in-app study"] -->|import-forms| B
+    end
+    subgraph G["Agent loop"]
+        H["User request"] --> I["Understand<br/>Gemini / keywords"]
+        I --> J["Score risk<br/>4 features"]
+        J --> K{"Policy model"}
+        K -->|AUTO| L["Do it"]
+        K -->|NOTIFY| M["Do it + tell user"]
+        K -->|ASK| N["Wait for Confirm"]
+        L & M & N --> O["Gmail · Calendar · Tasks"]
+    end
+    D -->|trained model| K
+```
+
+### Step by step
+
+| # | Step | Command | Output |
+|---|---|---|---|
+| 1 | **Set up** the environment | `pip install -r requirements.txt` | Python packages |
+| 2 | **Build the dataset and train** (scenarios → synthetic preferences → validation → dataset → models) | `python run.py all` | `data/processed/`, `models/` |
+| 3 | **Review the research results** (EDA, model comparison, cross-app generalization, design rules, baseline experiment) | produced by step 2 | `results/figures/`, `results/tables/`, `results/rules/` |
+| 4 | **Use the agent**: type requests and confirm risky steps | `python run.py app` | Actions in mock apps, or your Google account |
+| 5 | *(optional)* **Go live**: sign in to Google and add a Gemini key | `python run.py google-auth`, then edit `.env` | Real Gmail drafts, events, tasks |
+| 6 | **Collect real preferences**: generate the form, share it, download the responses | `python run.py form` | `results/google_form/create_form.gs` |
+| 7 | **Import the responses** | `python run.py import-forms <export.csv>` | `data/raw/google_forms_responses.csv` |
+| 8 | **Retrain with real data** (`TRAINING_DATA=both`) and compare with step 3 | `python run.py all` | Updated `models/` and `results/` |
+| 9 | **Check everything still works** | `pytest` | 110 tests |
+
+Steps 4–5 can be done at any time after step 2. Steps 6–8 are the
+real-data loop: repeat them as more participants respond. Re-importing a
+newer download doesn't duplicate anyone.
 
 ---
 
@@ -22,8 +125,8 @@ It has two halves, kept visible throughout the codebase:
   of the delegation boundary, and cross-app generalization analysis
   (`src/data/`, `src/evaluation/`, `notebooks/`).
 - **Engineering contribution** — a working cross-app agent that plans
-  multi-step requests and applies the learned policy against real (Notion)
-  and mock (email, calendar) integrations (`src/agent/`,
+  multi-step requests and applies the learned policy against real Google
+  (Gmail drafts, Google Calendar, Google Tasks) or mock integrations (`src/agent/`,
   `src/integrations/`, `src/policy/`, `app/`).
 
 ## 2. Research Question
@@ -62,7 +165,7 @@ cross-app-delegation/
 │   ├── agent/              action representation, rule-based planner,
 │   │                     orchestrator
 │   ├── integrations/       BaseIntegration hierarchy, mock email/calendar/
-│   │                     notion, real Notion, factory (mock<->real switch)
+│   │                     tasks, real Gmail/Calendar/Tasks, factory
 │   └── experiments/        baseline policies + simulation framework
 ├── notebooks/            thin notebooks that import & call the src/ modules
 ├── data/{raw,processed,synthetic}/
@@ -70,7 +173,7 @@ cross-app-delegation/
 ├── results/{figures,tables,metrics,model,rules,reports}/
 ├── tests/                pytest suite
 ├── config/               central Settings (env-driven)
-├── docs/                 feature definitions, assumptions, Notion setup,
+├── docs/                 feature definitions, assumptions, Google setup,
 │                         research-integrity notes
 ├── run.py                unified CLI for the whole pipeline
 └── .env.example
@@ -84,7 +187,7 @@ already-trained model, it never re-implements decision logic.
 
 ## 4. Dataset
 
-- **50 hand-designed actions** (17 email / 17 calendar / 16 Notion), each
+- **50 hand-designed actions** (17 email / 17 calendar / 16 Google Tasks), each
   with a documented `reasoning` string — `src/data/actions.py` →
   `data/processed/actions.csv`.
 - **Feature encoding**: every feature is 0=Low / 1=Medium / 2=High. Full
@@ -96,9 +199,10 @@ already-trained model, it never re-implements decision logic.
   [`docs/RESEARCH_INTEGRITY.md`](docs/RESEARCH_INTEGRITY.md) for exactly
   what is synthetic vs. real in this repo right now.
 - **Real participant data**: collect via the Streamlit **Preference Study**
-  page, or load any CSV (including a raw Google Forms export) with
-  `src.data.loader.load_real_preferences()` — column names are matched
-  against aliases automatically, no source-code changes needed.
+  page or a Google Form (`python run.py form` → `python run.py import-forms
+  <export.csv>`; see [`docs/GOOGLE_FORMS.md`](docs/GOOGLE_FORMS.md)). Every
+  real file in `data/raw/` is included in training when
+  `TRAINING_DATA=both` (default) or `real`; `synthetic` excludes it.
 
 ## 5. ML Pipeline
 
@@ -127,14 +231,13 @@ mechanism layered on top of the model, not a learned behavior.
 ## 7. Cross-App Agent
 
 ```text
-REQUEST → PLANNING (rule-based, src/agent/planner.py) → ACTION EXTRACTION
+REQUEST → PLANNING (Gemini or keyword rules) → ACTION EXTRACTION
 → FEATURE ESTIMATION (src/features/action_feature_estimator.py)
 → POLICY ENGINE → AUTO / NOTIFY / ASK → EXECUTION (src/integrations/)
 ```
 
-The planner is explicit, deterministic keyword/regex matching — not an LLM
-— built behind one function (`plan(request) -> list[AgentAction]`) so an
-LLM planner could later be swapped in without touching anything downstream.
+Both planners sit behind the same interface, so nothing downstream knows
+which one read the request. See section 15b.
 
 ## 8. Installation
 
@@ -170,6 +273,10 @@ python run.py agent        # CLI agent demo
 
 python run.py all          # run the entire pipeline in order
 python run.py app          # launch the Streamlit UI
+
+python run.py google-auth  # one-time Google sign-in for live mode
+python run.py form [--n 10]               # generate the Google Form
+python run.py import-forms <export.csv>   # import its responses
 ```
 
 ## 10. Running Notebooks
@@ -190,41 +297,71 @@ python run.py app
 # or: streamlit run app/main.py
 ```
 
-Pages: **Dashboard** (dataset/model snapshot) · **Preference Study**
-(elicitation UI for real participants) · **Agent** (interactive cross-app
-demo) · **Experiments** (baseline comparison — clearly labeled simulation
-results) · **Model Explainability** (coefficients, tree, design rules).
+The **Agent** is the home page: a chat where you type a request and get one
+card per step, with Confirm/Deny for risky steps and your live Google
+tasks/events/drafts in the sidebar. The research pages are grouped under
+**Research** in the sidebar: **Dashboard** (dataset/model snapshot) ·
+**Preference Study** (elicitation UI for real participants) ·
+**Experiments** (baseline comparison, clearly labeled simulation results) ·
+**Model Explainability** (coefficients, tree, design rules).
 
 ## 12. Synthetic Mode (default)
 
 No API credentials required. `INTEGRATION_MODE=mock` (default in
 `.env.example`) uses `MockEmailIntegration` / `MockCalendarIntegration` /
-`MockNotionIntegration`, which simulate execution and persist a demo
+`MockTasksIntegration`, which simulate execution and persist a demo
 mailbox/calendar/task-board to `data/mock_state/*.json`.
 
 ## 13. Real API Mode
 
-Copy `.env.example` to `.env`. Set `INTEGRATION_MODE=real`. Real mode is
-implemented for **Notion**; email/calendar remain mock-only (documented
-extension points — see `docs/ASSUMPTIONS.md`). The factory
-(`src/integrations/factory.py`) always falls back to mock if credentials
-are missing or a real API call fails at setup — the project never crashes
-for lack of API keys.
+Copy `.env.example` to `.env` and set `INTEGRATION_MODE=real`. Real mode
+uses **your Google account** for all three apps with one sign-in:
 
-## 14. Notion Setup
+| App | What the agent does for real | Safety default |
+|---|---|---|
+| Gmail | Saves every email as a **draft** | Never sends; you press Send |
+| Google Calendar | Creates (incl. repeating), moves, renames and cancels events; invites/removes guests; reminders; "cancel all events on a day" | Guests are never emailed (`sendUpdates="none"`); bulk cancels show a preview and ask first |
+| Google Tasks | Creates, completes, deletes tasks; due dates | Priority/assignee are written into notes (no such fields in Tasks) |
 
-Full walkthrough: [`docs/NOTION_SETUP.md`](docs/NOTION_SETUP.md) (create an
-integration, share your database, get the database ID, configure `.env`,
-test the connection).
+The factory (`src/integrations/factory.py`) falls back to mock if you aren't
+signed in or the Google client fails to start, so the project never crashes
+for lack of credentials. The Agent page shows which mode is active and a
+live view of your tasks, upcoming events and latest drafts.
 
-## 15. Email/Calendar Setup
+## 14. Google Setup
 
-Not required for the default demo. `BaseEmailIntegration` /
-`BaseCalendarIntegration` (`src/integrations/base.py`) are ready to receive
-a real implementation (e.g. Gmail API / Google Calendar API via OAuth) —
-follow the same pattern as `src/integrations/notion_integration.py` and
-register it in `src/integrations/factory.py`. Isolate any OAuth flow from
-the rest of the app, same as Notion's credential handling.
+Full walkthrough: [`docs/GOOGLE_SETUP.md`](docs/GOOGLE_SETUP.md). Short version:
+
+```bash
+# 1. Enable Gmail, Google Calendar and Google Tasks APIs; create a "Desktop app" OAuth client
+# 2. Save its JSON as secrets/google_credentials.json
+python run.py google-auth   # 3. sign in once in the browser
+# 4. set INTEGRATION_MODE=real in .env, then:
+python run.py app
+```
+
+## 15. Why Google Tasks (not Keep) and why drafts
+
+Google Keep's API is only available to Google Workspace accounts, not
+personal Gmail, so Google Tasks is the notes/to-do app. Gmail is
+drafts-only because a sent email can't be taken back.
+
+## 15b. Understanding requests: Gemini or keyword rules
+
+The agent reads requests in one of two ways (`PLANNER` in `.env`):
+
+- **Gemini** (`src/agent/llm_planner.py`, used when `GEMINI_API_KEY` is set):
+  understands free-form phrasing and writes short email bodies. It must answer
+  in a fixed JSON schema restricted to the 29 catalogued action types; anything
+  else is dropped. **Gemini only interprets the request — the learned policy
+  still decides auto / notify / ask.** Requests are sent to Google's Gemini API.
+- **Keyword rules** (`src/agent/planner.py`): deterministic and offline. Used
+  when there's no key, when `PLANNER=keyword` (for reproducible experiments),
+  and automatically whenever a Gemini call fails. The Agent page shows which
+  one read each request.
+
+Get a free key at <https://aistudio.google.com/apikey>, then set
+`GEMINI_API_KEY=` in `.env` and restart the app.
 
 ## 16. Running Experiments
 
@@ -266,27 +403,29 @@ populated.
 ## 19. Limitations
 
 - The synthetic-data-derived results in this repo are a **pipeline
-  demonstration**, not a research finding — no real participant study has
-  been run yet (see `docs/RESEARCH_INTEGRITY.md`).
-- The planner is rule-based, not an LLM; it handles the demo-style requests
-  in the project spec well but will mis-parse more free-form phrasing.
-- Real integrations are implemented for Notion only; email/calendar are
-  mock-only in this build.
+  demonstration**, not a research finding. No real participant study has
+  been run yet; a 15-person Google Forms pilot is prepared (see
+  `docs/RESEARCH_INTEGRITY.md`). 15 people is enough to validate the model
+  against real preferences, not to train on real data alone.
+- Without a Gemini key the planner is rule-based; it covers common phrasings
+  but will mis-read unusual free-form requests. With Gemini, results can vary
+  slightly between runs (temperature 0 keeps this small).
+- Live Gmail only creates drafts; reply, forward, archive, label and
+  unsubscribe work in practice (mock) mode only. Bulk actions exist for
+  calendar events, not yet for tasks.
 - The decision tree's per-leaf confidence naturally drops in regions where
   synthetic participant archetypes disagree most (medium-risk actions) —
   expected given the deliberately-added label noise, not a bug.
 
 ## 20. Future Work
 
-- Run the real 30–50-participant elicitation study via the Streamlit
-  Preference Study page and re-fit the models on real data.
+- Run the 15-person Google Forms pilot, report how often the
+  synthetic-trained model agrees with real majority preferences, then scale
+  to 30–50 participants and re-fit the models on real data.
 - Live deployment with a small user group; replace the simulated
   trust/time-cost proxies with real measurements (Section 27 of the
   synopsis).
-- Implement real email/calendar integrations (Gmail API / Google Calendar
-  API) behind the existing `BaseEmailIntegration`/`BaseCalendarIntegration`
-  interfaces.
-- Swap the rule-based planner for an LLM-based one behind the same
-  `plan()` interface.
+- Extend live Gmail beyond drafts (reply, forward, archive), which needs a
+  broader Gmail permission, and bulk actions for tasks.
 - Explore per-participant personalization (currently the model learns one
   population-level boundary).

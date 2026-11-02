@@ -4,7 +4,7 @@
         ├── BaseEmailIntegration
         ├── BaseCalendarIntegration
         └── BaseTaskIntegration
-                └── (Notion is one concrete implementation; another task
+                └── (Google Tasks is one concrete implementation; another task
                     tracker can be added by subclassing BaseTaskIntegration
                     without touching the agent or ML pipeline.)
 
@@ -68,4 +68,4 @@ class BaseCalendarIntegration(BaseIntegration):
 
 
 class BaseTaskIntegration(BaseIntegration):
-    application = "notion"
+    application = "tasks"

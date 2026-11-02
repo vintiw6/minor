@@ -76,13 +76,13 @@ def load_model_metadata(name: str, models_dir: Path) -> dict:
 
 def main() -> None:
     from config import settings
-    from src.data.loader import load_actions, load_synthetic_preferences, build_modeling_dataset
+    from src.data.loader import load_actions, load_training_preferences, build_modeling_dataset
     from src.data.validation import validate_actions, validate_preferences
     from src.features.encoding import to_X_y
     from src.models.splitting import participant_aware_split
 
     actions_df = load_actions()
-    prefs_df = load_synthetic_preferences()
+    prefs_df = load_training_preferences()
     validate_actions(actions_df)
     clean_prefs, _ = validate_preferences(prefs_df, actions_df)
     dataset = build_modeling_dataset(clean_prefs, actions_df)

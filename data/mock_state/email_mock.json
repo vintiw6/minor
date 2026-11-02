@@ -38,5 +38,139 @@
     "subject": "send them an email with the meeting details",
     "body": "send them an email with the meeting details",
     "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_7d07645c",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_ada16fa1",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_3ab85ab7",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_12f72aa4",
+    "action_type": "send_email_internal",
+    "to": [],
+    "subject": "delete my old spam mails",
+    "body": "delete my old spam mails",
+    "description": "delete my old spam mails"
+  },
+  {
+    "action_id": "act_3f2cef27",
+    "action_type": "send_email_internal",
+    "to": [
+      "notify my friend aditya"
+    ],
+    "subject": "create a mail to notify my friend aditya",
+    "body": "create a mail to notify my friend aditya",
+    "description": "create a mail to notify my friend aditya"
+  },
+  {
+    "action_id": "act_4768413a",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "send them an email with the meeting details",
+    "body": "send them an email with the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_b0d69641",
+    "action_type": "draft_email",
+    "to": [
+      "Aditya"
+    ],
+    "subject": null,
+    "body": null,
+    "description": "create a mail to notify my friend aditya"
+  },
+  {
+    "action_id": "act_4b9e8f2c",
+    "action_type": "draft_email",
+    "to": [],
+    "subject": null,
+    "body": null,
+    "description": "write a mail"
+  },
+  {
+    "action_id": "act_9a517b5f",
+    "action_type": "draft_email",
+    "to": [
+      "Aditya"
+    ],
+    "subject": "The party on friday",
+    "body": "the party on friday",
+    "description": "create a mail to notify my friend aditya about the party on friday"
+  },
+  {
+    "action_id": "act_e1d5d1a3",
+    "action_type": "draft_email",
+    "to": [
+      "my boss"
+    ],
+    "subject": "Leave",
+    "body": "leave",
+    "description": "draft an email to my boss about leave"
+  },
+  {
+    "action_id": "act_b22239b9",
+    "action_type": "draft_email",
+    "to": [
+      "Aditya"
+    ],
+    "subject": null,
+    "body": null,
+    "description": "create a mail to notify my friend aditya"
+  },
+  {
+    "action_id": "act_4c623572",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "The meeting details",
+    "body": "the meeting details",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_e7438fe2",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "The meeting details",
+    "body": "Meeting: Meeting with the team\nWhen: Tue 03 Nov, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_9a2cd663",
+    "action_type": "archive_email",
+    "to": null,
+    "subject": null,
+    "body": null,
+    "description": "archive the newsletter emails"
   }
 ]

@@ -3,7 +3,7 @@ import pytest
 from src.agent.action import AgentAction
 from src.integrations.mock_calendar import MockCalendarIntegration
 from src.integrations.mock_email import MockEmailIntegration
-from src.integrations.mock_notion import MockNotionIntegration
+from src.integrations.mock_tasks import MockTasksIntegration
 
 
 @pytest.fixture(autouse=True)
@@ -31,12 +31,12 @@ def test_mock_calendar_execute_succeeds():
     assert result.success is True
 
 
-def test_mock_notion_execute_succeeds_and_persists(tmp_path, monkeypatch):
+def test_mock_tasks_execute_succeeds_and_persists(tmp_path, monkeypatch):
     from config import settings
 
     monkeypatch.setattr(settings, "data_dir", tmp_path)
-    integration = MockNotionIntegration()
-    action = AgentAction(application="notion", action_type="create_task",
+    integration = MockTasksIntegration()
+    action = AgentAction(application="tasks", action_type="create_task",
                           description="Prep slides", parameters={"title": "Prep slides"})
     result = integration.execute(action)
     assert result.success is True
