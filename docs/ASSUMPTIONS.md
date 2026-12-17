@@ -28,14 +28,18 @@ requirements gave latitude, rather than pausing to ask. Recorded here.
 
 - Synthetic policy labels come from a **documented linear risk-score
   formula** (weighted sum of the four features, thresholds, per-archetype
-  offset, Gaussian noise, 5% one-step label flip) rather than a black-box
+  offset, Gaussian noise sd 0.3, 1% one-step label flip) rather than a black-box
   generator — see the module docstring in `src/data/synthetic.py` for the
   exact weights and thresholds and why they were chosen.
-- **45 synthetic participants**, split evenly across three risk-tolerance
-  archetypes (conservative / moderate / automation-friendly), each with an
-  individual random offset for within-archetype variation. 45 sits in the
-  middle of the synopsis's real-study target of 30–50 participants, so the
-  synthetic pipeline exercises the ML code at a realistic scale.
+- **1000 synthetic participants**, split evenly across 8 archetypes (each with
+  its own feature weights), plus an individual random offset and per-person
+  weight jitter. Each participant has a simulated **person profile**: 5 scales ×
+  3 Likert items (1-5), each item a noisy (sd 0.4) measurement of one latent
+  trait. The profile measures the traits; it does not copy the label.
+- **Lower noise is a choice, not a finding.** The response noise (0.3) and flip
+  rate (1%) were lowered from 0.9 / 5% while building the personalized models.
+  The headline metrics (~0.91-0.92 accuracy) depend on these settings, and real
+  participants will be noisier. Re-measure on real data before quoting them.
 
 ## Models
 

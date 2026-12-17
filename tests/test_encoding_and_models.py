@@ -36,3 +36,15 @@ def test_model_metadata_saved(trained_models_dir):
     meta = load_model_metadata("logistic_regression", trained_models_dir)
     assert meta["feature_columns"] == FEATURE_COLUMNS
     assert meta["policy_order"] == POLICY_ORDER
+
+
+def test_missing_profile_defaults_to_neutral(small_modeling_dataset):
+    from src.features.encoding import BASELINE_FEATURE_COLUMNS, PROFILE_FEATURES
+
+    no_profile = small_modeling_dataset.drop(columns=PROFILE_FEATURES)
+    X, _, _ = to_X_y(no_profile)
+    assert X.shape[1] == len(FEATURE_COLUMNS)
+    idx = FEATURE_COLUMNS.index("automation_comfort")
+    assert np.allclose(X[:, idx], 3.0)
+    Xb, _, _ = to_X_y(small_modeling_dataset, feature_columns=BASELINE_FEATURE_COLUMNS)
+    assert Xb.shape[1] == 4

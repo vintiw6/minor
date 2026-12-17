@@ -172,5 +172,85 @@
     "subject": null,
     "body": null,
     "description": "archive the newsletter emails"
+  },
+  {
+    "action_id": "act_edc03a68",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_d172757c",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_c28a3828",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_e145353f",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_66b626fc",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_e46a49bd",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_144faa87",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
+  },
+  {
+    "action_id": "act_df6d456c",
+    "action_type": "send_email_internal",
+    "to": [
+      "the team"
+    ],
+    "subject": "Meeting with the team",
+    "body": "Meeting: Meeting with the team\nWhen: Fri 18 Dec, 3:00 PM\nWith: the team",
+    "description": "send them an email with the meeting details"
   }
 ]

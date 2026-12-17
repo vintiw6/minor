@@ -29,7 +29,7 @@ import pandas as pd
 
 from src.data.schema import Policy
 from src.experiments.baselines import get_all_policies
-from src.features.encoding import FEATURE_COLUMNS
+from src.features.encoding import ACTION_FEATURES, PROFILE_FEATURES
 
 TIME_COST_SECONDS = {
     Policy.AUTO_EXECUTE.value: 1.0,   # no user interaction
@@ -39,7 +39,10 @@ TIME_COST_SECONDS = {
 
 
 def _row_features(row: pd.Series) -> dict:
-    return {f: row[f] for f in FEATURE_COLUMNS}
+    """Action features + the participant's profile scales when the row has them."""
+    feats = {f: row[f] for f in ACTION_FEATURES}
+    feats.update({f: row[f] for f in PROFILE_FEATURES if f in row.index and pd.notna(row[f])})
+    return feats
 
 
 def run_experiment(test_df: pd.DataFrame, engine=None) -> tuple[pd.DataFrame, pd.DataFrame]:

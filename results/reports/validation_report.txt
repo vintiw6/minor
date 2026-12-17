@@ -6,8 +6,8 @@ Rows removed: 0
 No issues found.
 
 === Data Validation Report ===
-Input rows:  2250
-Output rows: 2250
+Input rows:  50000
+Output rows: 50000
 Rows removed: 0
 
 No issues found.

@@ -13,7 +13,7 @@ import pandas as pd
 from sklearn.tree import _tree
 
 from src.data.schema import POLICY_ORDER
-from src.features.encoding import FEATURE_COLUMNS
+from src.features.encoding import ACTION_FEATURES, FEATURE_COLUMNS
 
 _FEATURE_PHRASE = {
     "reversibility": "reversibility",
@@ -21,6 +21,16 @@ _FEATURE_PHRASE = {
     "stakes": "stakes",
     "ambiguity": "ambiguity",
 }
+
+
+def _continuous_phrase(feature: str, lo: float, hi: float) -> str:
+    """Profile scales (1-5) and interaction terms are continuous: state the bound."""
+    name = feature.replace("_x_", " x ").replace("_", " ")
+    if lo == float("-inf"):
+        return f"{name} <= {hi:.2f}"
+    if hi == float("inf"):
+        return f"{name} > {lo:.2f}"
+    return f"{lo:.2f} < {name} <= {hi:.2f}"
 
 
 def _levels_to_phrase(feature: str, levels: set[int]) -> str:
@@ -78,6 +88,9 @@ def extract_rules_from_tree(model, feature_names=None, class_names=None) -> pd.D
                 if feat not in bounds:
                     continue
                 lo, hi = bounds[feat]
+                if feat not in ACTION_FEATURES:
+                    conditions.append(_continuous_phrase(feat, lo, hi))
+                    continue
                 levels = {v for v in (0, 1, 2) if lo < v <= hi}
                 if levels and levels != {0, 1, 2}:
                     conditions.append(_levels_to_phrase(feat, levels))
@@ -117,10 +130,11 @@ def to_markdown_table(ranked_df: pd.DataFrame) -> str:
 
 def main() -> None:
     from config import settings
-    from src.models.train import load_model
+    from src.models.train import load_model, load_model_metadata
 
     model = load_model("decision_tree", settings.models_dir)
-    rules_df = extract_rules_from_tree(model)
+    names = load_model_metadata("decision_tree", settings.models_dir).get("feature_columns")
+    rules_df = extract_rules_from_tree(model, feature_names=names)
     rules_df.to_csv(settings.rules_dir / "all_tree_rules.csv", index=False)
 
     ranked = rank_rules(rules_df)

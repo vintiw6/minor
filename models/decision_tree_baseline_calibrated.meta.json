@@ -1,0 +1,57 @@
+{
+  "name": "decision_tree_baseline_calibrated",
+  "trained_at_utc": "2026-12-17T12:35:44.873396+00:00",
+  "feature_columns": [
+    "reversibility",
+    "third_party_visibility",
+    "stakes",
+    "ambiguity"
+  ],
+  "policy_order": [
+    "AUTO_EXECUTE",
+    "NOTIFY",
+    "ASK_FIRST"
+  ],
+  "sklearn_params": {
+    "cv": [
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  100   101   102 ... 39947 39948 39949]"
+      ],
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  150   151   152 ... 39797 39798 39799]"
+      ],
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  200   201   202 ... 39847 39848 39849]"
+      ],
+      [
+        "[   50    51    52 ... 39977 39978 39979]",
+        "[    0     1     2 ... 39897 39898 39899]"
+      ],
+      [
+        "[    0     1     2 ... 39947 39948 39949]",
+        "[   50    51    52 ... 39977 39978 39979]"
+      ]
+    ],
+    "ensemble": "auto",
+    "estimator__ccp_alpha": 0.0,
+    "estimator__class_weight": null,
+    "estimator__criterion": "gini",
+    "estimator__max_depth": 4,
+    "estimator__max_features": null,
+    "estimator__max_leaf_nodes": null,
+    "estimator__min_impurity_decrease": 0.0,
+    "estimator__min_samples_leaf": 5,
+    "estimator__min_samples_split": 2,
+    "estimator__min_weight_fraction_leaf": 0.0,
+    "estimator__monotonic_cst": null,
+    "estimator__random_state": 42,
+    "estimator__splitter": "best",
+    "estimator": "DecisionTreeClassifier(max_depth=4, min_samples_leaf=5, random_state=42)",
+    "method": "sigmoid",
+    "n_jobs": null
+  },
+  "base_model": "decision_tree_baseline"
+}

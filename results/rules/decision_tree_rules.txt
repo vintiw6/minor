@@ -1,37 +1,568 @@
-|--- stakes <= 0.50
-|   |--- third_party_visibility <= 0.50
-|   |   |--- reversibility <= 1.50
-|   |   |   |--- class: 0
-|   |   |--- reversibility >  1.50
-|   |   |   |--- ambiguity <= 0.50
-|   |   |   |   |--- class: 0
-|   |   |   |--- ambiguity >  0.50
-|   |   |   |   |--- class: 0
-|   |--- third_party_visibility >  0.50
-|   |   |--- reversibility <= 1.50
+|--- personal_risk_index <= 7.00
+|   |--- personal_risk_index <= 5.00
+|   |   |--- automation_comfort <= 1.50
+|   |   |   |--- personal_risk_index <= 2.17
+|   |   |   |   |--- personal_risk_index <= 0.83
+|   |   |   |   |   |--- undo_concern <= 3.17
+|   |   |   |   |   |   |--- privacy_concern <= 2.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- privacy_concern >  2.83
+|   |   |   |   |   |   |   |--- undo_concern <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- undo_concern >  2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- undo_concern >  3.17
+|   |   |   |   |   |   |--- clarity_need <= 3.50
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- clarity_need >  3.50
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index >  0.83
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- personal_risk_index >  2.17
+|   |   |   |   |--- automation_comfort <= 1.17
+|   |   |   |   |   |--- privacy_concern_x_visibility <= 1.00
+|   |   |   |   |   |   |--- clarity_need <= 2.83
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- clarity_need >  2.83
+|   |   |   |   |   |   |   |--- undo_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- undo_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- privacy_concern_x_visibility >  1.00
+|   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- automation_comfort >  1.17
+|   |   |   |   |   |--- privacy_concern <= 3.17
+|   |   |   |   |   |   |--- reversibility <= 1.50
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  3.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- reversibility >  1.50
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- privacy_concern >  3.17
+|   |   |   |   |   |   |--- clarity_need <= 2.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- clarity_need >  2.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |--- automation_comfort >  1.50
+|   |   |   |--- personal_risk_index <= 3.17
+|   |   |   |   |--- automation_comfort <= 1.83
+|   |   |   |   |   |--- personal_risk_index <= 2.83
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 2.50
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  2.50
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- personal_risk_index >  2.83
+|   |   |   |   |   |   |--- stakes_concern <= 2.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern >  2.83
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- automation_comfort >  1.83
+|   |   |   |   |   |--- undo_concern_x_irreversibility <= 2.83
+|   |   |   |   |   |   |--- stakes_concern <= 4.83
+|   |   |   |   |   |   |   |--- clarity_need <= 1.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  1.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern >  4.83
+|   |   |   |   |   |   |   |--- clarity_need <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- undo_concern_x_irreversibility >  2.83
+|   |   |   |   |   |   |--- automation_comfort <= 2.17
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- automation_comfort >  2.17
+|   |   |   |   |   |   |   |--- stakes_concern <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |--- personal_risk_index >  3.17
+|   |   |   |   |--- automation_comfort <= 2.17
+|   |   |   |   |   |--- automation_comfort <= 1.83
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 1.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  1.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  3.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- automation_comfort >  1.83
+|   |   |   |   |   |   |--- stakes_concern <= 3.50
+|   |   |   |   |   |   |   |--- personal_risk_index <= 4.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  4.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern >  3.50
+|   |   |   |   |   |   |   |--- stakes_concern <= 4.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  4.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- automation_comfort >  2.17
+|   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 4.17
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 4.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  4.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  4.17
+|   |   |   |   |   |   |   |--- clarity_need <= 2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |--- automation_comfort <= 3.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- automation_comfort >  3.83
+|   |   |   |   |   |   |   |--- clarity_need <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |--- personal_risk_index >  5.00
+|   |   |--- automation_comfort <= 2.50
+|   |   |   |--- automation_comfort <= 2.17
+|   |   |   |   |--- personal_risk_index <= 5.33
+|   |   |   |   |   |--- clarity_need <= 4.83
+|   |   |   |   |   |   |--- automation_comfort <= 1.83
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- automation_comfort >  1.83
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- stakes_concern >  3.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- clarity_need >  4.83
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index >  5.33
+|   |   |   |   |   |--- clarity_need <= 3.50
+|   |   |   |   |   |   |--- privacy_concern <= 2.50
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- privacy_concern >  2.50
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- stakes_concern >  3.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- clarity_need >  3.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- automation_comfort >  2.17
+|   |   |   |   |--- personal_risk_index <= 5.83
+|   |   |   |   |   |--- clarity_need <= 3.83
+|   |   |   |   |   |   |--- stakes_concern <= 4.17
+|   |   |   |   |   |   |   |--- clarity_need <= 2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  2.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- stakes_concern >  4.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- clarity_need >  3.83
+|   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index >  5.83
+|   |   |   |   |   |--- undo_concern <= 2.83
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- undo_concern >  2.83
+|   |   |   |   |   |   |--- clarity_need <= 2.83
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- clarity_need >  2.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |--- automation_comfort >  2.50
+|   |   |   |--- automation_comfort <= 3.17
+|   |   |   |   |--- personal_risk_index <= 6.00
+|   |   |   |   |   |--- clarity_need <= 2.83
+|   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility >  3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 4.00
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  4.00
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- clarity_need >  2.83
+|   |   |   |   |   |   |--- privacy_concern <= 4.17
+|   |   |   |   |   |   |   |--- clarity_need <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- privacy_concern >  4.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index >  6.00
+|   |   |   |   |   |--- undo_concern_x_irreversibility <= 3.83
+|   |   |   |   |   |   |--- undo_concern <= 1.83
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- undo_concern >  1.83
+|   |   |   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- undo_concern_x_irreversibility >  3.83
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- automation_comfort >  3.17
+|   |   |   |   |--- undo_concern <= 4.83
+|   |   |   |   |   |--- automation_comfort <= 3.50
+|   |   |   |   |   |   |--- clarity_need <= 3.17
+|   |   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- clarity_need >  3.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- automation_comfort >  3.50
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 1.83
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  1.83
+|   |   |   |   |   |   |   |--- stakes_concern_x_stakes <= 2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes_concern_x_stakes >  2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- undo_concern >  4.83
+|   |   |   |   |   |--- class: 0
+|--- personal_risk_index >  7.00
+|   |--- personal_risk_index <= 13.67
+|   |   |--- automation_comfort <= 3.83
+|   |   |   |--- personal_risk_index <= 11.00
+|   |   |   |   |--- automation_comfort <= 3.17
+|   |   |   |   |   |--- automation_comfort <= 1.50
+|   |   |   |   |   |   |--- stakes_concern_x_stakes <= 1.33
+|   |   |   |   |   |   |   |--- ambiguity <= 1.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- ambiguity >  1.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- stakes_concern_x_stakes >  1.33
+|   |   |   |   |   |   |   |--- third_party_visibility <= 0.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- third_party_visibility >  0.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |--- automation_comfort >  1.50
+|   |   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 10.00
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  10.00
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 8.00
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  8.00
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- automation_comfort >  3.17
+|   |   |   |   |   |--- personal_risk_index <= 8.83
+|   |   |   |   |   |   |--- ambiguity <= 0.50
+|   |   |   |   |   |   |   |--- personal_risk_index <= 7.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  7.67
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- ambiguity >  0.50
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility >  2.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- personal_risk_index >  8.83
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 2.67
+|   |   |   |   |   |   |   |--- personal_risk_index <= 9.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  9.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity >  2.67
+|   |   |   |   |   |   |   |--- undo_concern <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- undo_concern >  2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |--- personal_risk_index >  11.00
+|   |   |   |   |--- automation_comfort <= 2.50
+|   |   |   |   |   |--- stakes_concern_x_stakes <= 2.17
+|   |   |   |   |   |   |--- automation_comfort <= 1.50
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  3.17
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- automation_comfort >  1.50
+|   |   |   |   |   |   |   |--- automation_comfort <= 1.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- automation_comfort >  1.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- stakes_concern_x_stakes >  2.17
+|   |   |   |   |   |   |--- automation_comfort <= 1.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 11.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- personal_risk_index >  11.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- automation_comfort >  1.83
+|   |   |   |   |   |   |   |--- third_party_visibility <= 1.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- third_party_visibility >  1.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |--- automation_comfort >  2.50
+|   |   |   |   |   |--- stakes_concern_x_stakes <= 4.83
+|   |   |   |   |   |   |--- personal_risk_index <= 13.00
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 8.33
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility >  8.33
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- personal_risk_index >  13.00
+|   |   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- clarity_need_x_ambiguity >  2.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- stakes_concern_x_stakes >  4.83
+|   |   |   |   |   |   |--- stakes_concern <= 3.67
+|   |   |   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- stakes_concern >  3.67
+|   |   |   |   |   |   |   |--- personal_risk_index <= 12.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  12.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |--- automation_comfort >  3.83
+|   |   |   |--- personal_risk_index <= 11.33
+|   |   |   |   |--- personal_risk_index <= 10.33
+|   |   |   |   |   |--- undo_concern <= 3.17
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 2.17
+|   |   |   |   |   |   |   |--- privacy_concern <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern >  2.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  2.17
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- automation_comfort >  4.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- undo_concern >  3.17
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 2.17
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- automation_comfort >  4.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity >  2.17
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index >  10.33
+|   |   |   |   |   |--- automation_comfort <= 4.17
+|   |   |   |   |   |   |--- stakes_concern_x_stakes <= 2.67
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes_concern_x_stakes >  2.67
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- automation_comfort >  4.17
+|   |   |   |   |   |   |--- stakes <= 1.50
+|   |   |   |   |   |   |   |--- privacy_concern <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern >  2.83
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- stakes >  1.50
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 3.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  3.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |--- personal_risk_index >  11.33
+|   |   |   |   |--- automation_comfort <= 4.50
+|   |   |   |   |   |--- ambiguity <= 1.50
+|   |   |   |   |   |   |--- automation_comfort <= 4.17
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- undo_concern_x_irreversibility >  3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- automation_comfort >  4.17
+|   |   |   |   |   |   |   |--- personal_risk_index <= 12.17
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  12.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- ambiguity >  1.50
+|   |   |   |   |   |   |--- privacy_concern <= 2.83
+|   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- privacy_concern >  2.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 12.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  12.67
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- automation_comfort >  4.50
+|   |   |   |   |   |--- stakes_concern_x_stakes <= 3.17
+|   |   |   |   |   |   |--- automation_comfort <= 4.83
+|   |   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- clarity_need_x_ambiguity >  3.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- automation_comfort >  4.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 13.33
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- personal_risk_index >  13.33
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- stakes_concern_x_stakes >  3.17
+|   |   |   |   |   |   |--- personal_risk_index <= 12.50
+|   |   |   |   |   |   |   |--- third_party_visibility <= 1.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- third_party_visibility >  1.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |--- personal_risk_index >  12.50
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- automation_comfort >  4.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |--- personal_risk_index >  13.67
+|   |   |--- automation_comfort <= 3.83
 |   |   |   |--- ambiguity <= 1.50
-|   |   |   |   |--- class: 0
+|   |   |   |   |--- personal_risk_index <= 14.33
+|   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 4.17
+|   |   |   |   |   |   |   |--- automation_comfort <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- automation_comfort >  2.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity >  4.17
+|   |   |   |   |   |   |   |--- automation_comfort <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- automation_comfort >  2.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |--- undo_concern <= 2.50
+|   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- undo_concern >  2.50
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 3.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  3.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- personal_risk_index >  14.33
+|   |   |   |   |   |--- automation_comfort <= 3.17
+|   |   |   |   |   |   |--- reversibility <= 0.50
+|   |   |   |   |   |   |   |--- personal_risk_index <= 22.33
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- personal_risk_index >  22.33
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- reversibility >  0.50
+|   |   |   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |--- automation_comfort >  3.17
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 3.83
+|   |   |   |   |   |   |   |--- stakes_concern_x_stakes <= 5.00
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- stakes_concern_x_stakes >  5.00
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  3.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 17.00
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- personal_risk_index >  17.00
+|   |   |   |   |   |   |   |   |--- class: 2
 |   |   |   |--- ambiguity >  1.50
-|   |   |   |   |--- class: 1
-|   |   |--- reversibility >  1.50
-|   |   |   |--- class: 0
-|--- stakes >  0.50
-|   |--- third_party_visibility <= 1.50
-|   |   |--- ambiguity <= 1.50
-|   |   |   |--- stakes <= 1.50
-|   |   |   |   |--- class: 1
-|   |   |   |--- stakes >  1.50
-|   |   |   |   |--- class: 1
-|   |   |--- ambiguity >  1.50
-|   |   |   |--- class: 0
-|   |--- third_party_visibility >  1.50
-|   |   |--- reversibility <= 0.50
-|   |   |   |--- ambiguity <= 0.50
-|   |   |   |   |--- class: 2
-|   |   |   |--- ambiguity >  0.50
-|   |   |   |   |--- class: 2
-|   |   |--- reversibility >  0.50
-|   |   |   |--- stakes <= 1.50
-|   |   |   |   |--- class: 1
-|   |   |   |--- stakes >  1.50
-|   |   |   |   |--- class: 2
+|   |   |   |   |--- automation_comfort <= 2.50
+|   |   |   |   |   |--- personal_risk_index <= 15.33
+|   |   |   |   |   |   |--- stakes_concern <= 3.17
+|   |   |   |   |   |   |   |--- clarity_need <= 4.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- clarity_need >  4.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- stakes_concern >  3.17
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- personal_risk_index >  15.33
+|   |   |   |   |   |   |--- class: 2
+|   |   |   |   |--- automation_comfort >  2.50
+|   |   |   |   |   |--- clarity_need_x_ambiguity <= 9.67
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- clarity_need_x_ambiguity >  9.67
+|   |   |   |   |   |   |--- automation_comfort <= 2.83
+|   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- automation_comfort >  2.83
+|   |   |   |   |   |   |   |--- privacy_concern <= 2.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- privacy_concern >  2.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |--- automation_comfort >  3.83
+|   |   |   |--- personal_risk_index <= 18.00
+|   |   |   |   |--- undo_concern_x_irreversibility <= 4.67
+|   |   |   |   |   |--- personal_risk_index <= 14.67
+|   |   |   |   |   |   |--- reversibility <= 0.50
+|   |   |   |   |   |   |   |--- stakes <= 1.50
+|   |   |   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |   |   |--- stakes >  1.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- reversibility >  0.50
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility <= 4.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- privacy_concern_x_visibility >  4.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- personal_risk_index >  14.67
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity <= 0.67
+|   |   |   |   |   |   |   |--- undo_concern <= 3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- undo_concern >  3.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- clarity_need_x_ambiguity >  0.67
+|   |   |   |   |   |   |   |--- personal_risk_index <= 17.33
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- personal_risk_index >  17.33
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- undo_concern_x_irreversibility >  4.67
+|   |   |   |   |   |--- personal_risk_index <= 15.83
+|   |   |   |   |   |   |--- privacy_concern_x_visibility <= 4.33
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- automation_comfort >  4.50
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- privacy_concern_x_visibility >  4.33
+|   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- personal_risk_index >  15.83
+|   |   |   |   |   |   |--- ambiguity <= 0.50
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- automation_comfort >  4.83
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |--- ambiguity >  0.50
+|   |   |   |   |   |   |   |--- automation_comfort <= 4.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |   |   |--- automation_comfort >  4.17
+|   |   |   |   |   |   |   |   |--- class: 1
+|   |   |   |--- personal_risk_index >  18.00
+|   |   |   |   |--- stakes <= 1.50
+|   |   |   |   |   |--- undo_concern <= 3.17
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- undo_concern >  3.17
+|   |   |   |   |   |   |--- automation_comfort <= 4.17
+|   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- automation_comfort >  4.17
+|   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |--- stakes >  1.50
+|   |   |   |   |   |--- personal_risk_index <= 19.17
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility <= 5.00
+|   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- undo_concern_x_irreversibility >  5.00
+|   |   |   |   |   |   |   |--- privacy_concern <= 2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- privacy_concern >  2.83
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |--- personal_risk_index >  19.17
+|   |   |   |   |   |   |--- automation_comfort <= 4.83
+|   |   |   |   |   |   |   |--- personal_risk_index <= 23.33
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |   |--- personal_risk_index >  23.33
+|   |   |   |   |   |   |   |   |--- class: 2
+|   |   |   |   |   |   |--- automation_comfort >  4.83
+|   |   |   |   |   |   |   |--- class: 2

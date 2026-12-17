@@ -37,7 +37,7 @@ is the research half of the project.
 | Agent app | Chat-style home page. Each step is shown as a card with what happened, what was understood and why; Confirm/Deny for risky steps | `app/ui/agent_console.py` |
 | Request understanding | **Gemini** (`gemini-3.1-flash-lite`, with backup models), validated against the action catalog; **keyword rules** as offline fallback | `src/agent/llm_planner.py`, `src/agent/planner.py` |
 | Google integrations | Real Gmail (**drafts only, never sends**), Calendar (guests never emailed; bulk "cancel all meetings on Nov 4" with a preview), Tasks. Mock versions when not signed in | `src/integrations/` |
-| Policy model | Logistic Regression + Decision Tree on the four features, with a confidence safety fallback | `src/models/`, `src/policy/` |
+| Policy model | Logistic Regression + Decision Tree on the four action features **plus a short person profile** (5 self-report scales), with a confidence safety fallback; 4-feature versions kept as baselines | `src/models/`, `src/policy/` |
 | Data | 50 hand-designed scenarios; synthetic preferences for pipeline development; **real preferences** from the in-app study or a **Google Form** | `src/data/` |
 | Research outputs | EDA, model comparison, cross-app generalization, design rules, baseline experiment | `src/evaluation/`, `results/` |
 
@@ -151,8 +151,7 @@ Design-rule extraction
 
 ```text
 cross-app-delegation/
-├── app/                 Streamlit UI (Dashboard, Preference Study, Agent,
-│                         Experiments, Model Explainability)
+├── app/                 Streamlit UI (single page: the Agent)
 ├── src/
 │   ├── data/             schema, action catalog, synthetic generator,
 │   │                     validation, loaders (real + synthetic)
@@ -193,26 +192,44 @@ already-trained model, it never re-implements decision logic.
 - **Feature encoding**: every feature is 0=Low / 1=Medium / 2=High. Full
   definitions: [`docs/FEATURE_DEFINITIONS.md`](docs/FEATURE_DEFINITIONS.md).
 - **Synthetic preference data** (SYNTHETIC-labeled, for pipeline
-  development): 45 simulated participants × 50 actions, generated from a
-  documented risk-score formula with per-archetype thresholds and noise —
-  `src/data/synthetic.py`. See
+  development): 1000 simulated participants × 50 actions (50,000 rows),
+  generated from a documented risk-score formula with 8 archetypes,
+  per-person weights and noise — `src/data/synthetic.py`. Each simulated
+  participant also answers a **person profile**: 5 scales × 3 Likert items
+  (automation comfort, undo concern, privacy concern, stakes concern,
+  clarity need), simulated as noisy measurements of their latent traits. See
   [`docs/RESEARCH_INTEGRITY.md`](docs/RESEARCH_INTEGRITY.md) for exactly
   what is synthetic vs. real in this repo right now.
-- **Real participant data**: collect via the Streamlit **Preference Study**
-  page or a Google Form (`python run.py form` → `python run.py import-forms
+- **Real participant data**: collect via a Google Form (the Streamlit
+  preference-study page, `app/ui/preference_study.py`, is no longer linked
+  in the app) (`python run.py form` → `python run.py import-forms
   <export.csv>`; see [`docs/GOOGLE_FORMS.md`](docs/GOOGLE_FORMS.md)). Every
   real file in `data/raw/` is included in training when
   `TRAINING_DATA=both` (default) or `real`; `synthetic` excludes it.
 
 ## 5. ML Pipeline
 
-Two interpretable models, trained only on the four features (deliberately
-excluding `application` — see
-[`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) for why):
+Two interpretable models (still deliberately excluding `application` — see
+[`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) for why). People label the same
+action differently, so the 4 action features alone cap accuracy at ~76-80%
+regardless of dataset size. The main models are therefore **personalized**:
+4 action features + 5 profile scales + 4 profile×action interactions
+(e.g. privacy concern × visibility) + their sum (`personal_risk_index`).
+Profiles missing from a row default to the neutral midpoint 3.0.
 
-- **Logistic Regression** (multiclass) — coefficients per policy class.
-- **Decision Tree** (`max_depth=4`) — feature importance + exported rules +
-  tree diagram.
+- **Logistic Regression** (multiclass, standardized inputs) — coefficients per policy class.
+- **Decision Tree** (depth/leaf size tuned by grouped CV) — feature importance + exported rules +
+  tree diagram (top levels).
+- `*_baseline` versions of both use the 4 action features only.
+
+Held-out participants (synthetic data, 1000 people):
+
+| Model | Accuracy | Precision | Recall | F1 (macro) |
+|---|---|---|---|---|
+| Logistic Regression (personalized) | 0.924 | 0.908 | 0.907 | 0.908 |
+| Decision Tree (personalized) | 0.914 | 0.896 | 0.895 | 0.895 |
+| Logistic Regression (4-feature baseline) | 0.817 | 0.786 | 0.792 | 0.789 |
+| Decision Tree (4-feature baseline) | 0.817 | 0.786 | 0.792 | 0.789 |
 
 Evaluation: accuracy / precision / recall / F1 (macro), confusion matrices,
 mean confidence, per-application breakdowns, and **leave-one-application-out
@@ -299,11 +316,9 @@ python run.py app
 
 The **Agent** is the home page: a chat where you type a request and get one
 card per step, with Confirm/Deny for risky steps and your live Google
-tasks/events/drafts in the sidebar. The research pages are grouped under
-**Research** in the sidebar: **Dashboard** (dataset/model snapshot) ·
-**Preference Study** (elicitation UI for real participants) ·
-**Experiments** (baseline comparison, clearly labeled simulation results) ·
-**Model Explainability** (coefficients, tree, design rules).
+tasks/events/drafts in the sidebar. It is the app's only page: research
+statistics are not shown in the app. They are saved as plots in
+[`results/plots/`](results/plots/README.md) (`python run.py plots`).
 
 ## 12. Synthetic Mode (default)
 
@@ -380,7 +395,12 @@ SIMULATION RESULTS** — see
 
 All generated artifacts land under `results/`:
 
-- `results/figures/` — every chart (EDA, confusion matrices, tree diagram,
+- `results/plots/` — **the statistics plots for the report** (14 PNGs + an
+  index `README.md`): headline metrics, all models, confusion matrices,
+  cross-app, per-app, learning curve, noise robustness, personalization,
+  feature importance, LR coefficients, policy mix, profile effect,
+  simulation, calibration. Regenerate with `python run.py plots`.
+- `results/figures/` — pipeline charts (EDA, confusion matrices, tree diagram,
   coefficient heatmap, baseline comparison)
 - `results/tables/` — every CSV table (model comparison, per-app metrics,
   cross-app generalization, baseline experiment)

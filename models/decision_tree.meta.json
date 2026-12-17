@@ -1,11 +1,21 @@
 {
   "name": "decision_tree",
-  "trained_at_utc": "2026-11-02T18:07:59.194499+00:00",
+  "trained_at_utc": "2026-12-17T12:35:42.749394+00:00",
   "feature_columns": [
     "reversibility",
     "third_party_visibility",
     "stakes",
-    "ambiguity"
+    "ambiguity",
+    "automation_comfort",
+    "undo_concern",
+    "privacy_concern",
+    "stakes_concern",
+    "clarity_need",
+    "undo_concern_x_irreversibility",
+    "privacy_concern_x_visibility",
+    "stakes_concern_x_stakes",
+    "clarity_need_x_ambiguity",
+    "personal_risk_index"
   ],
   "policy_order": [
     "AUTO_EXECUTE",
@@ -16,17 +26,34 @@
     "ccp_alpha": 0.0,
     "class_weight": null,
     "criterion": "gini",
-    "max_depth": 4,
+    "max_depth": 8,
     "max_features": null,
     "max_leaf_nodes": null,
     "min_impurity_decrease": 0.0,
-    "min_samples_leaf": 15,
+    "min_samples_leaf": 20,
     "min_samples_split": 2,
     "min_weight_fraction_leaf": 0.0,
     "monotonic_cst": null,
     "random_state": 42,
     "splitter": "best"
   },
-  "n_train": 1800,
-  "n_test": 450
+  "n_train": 39980,
+  "n_test": 10050,
+  "best_params": {
+    "class_weight": null,
+    "max_depth": 8,
+    "min_samples_leaf": 20
+  },
+  "cv_f1_macro": 0.8988296399138779,
+  "test_metrics": {
+    "accuracy": 0.9135323383084577,
+    "precision_macro": 0.8960209703728458,
+    "recall_macro": 0.8945160766265712,
+    "f1_macro": 0.8950990315552226,
+    "f1_weighted": 0.9129739040406869,
+    "n_samples": 10050,
+    "unsafe_auto_rate": 0.045678544351781654
+  },
+  "train_accuracy": 0.9295897948974488,
+  "test_accuracy": 0.9135323383084577
 }

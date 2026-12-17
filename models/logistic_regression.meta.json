@@ -1,11 +1,21 @@
 {
   "name": "logistic_regression",
-  "trained_at_utc": "2026-11-02T18:07:58.964594+00:00",
+  "trained_at_utc": "2026-12-17T12:35:40.028678+00:00",
   "feature_columns": [
     "reversibility",
     "third_party_visibility",
     "stakes",
-    "ambiguity"
+    "ambiguity",
+    "automation_comfort",
+    "undo_concern",
+    "privacy_concern",
+    "stakes_concern",
+    "clarity_need",
+    "undo_concern_x_irreversibility",
+    "privacy_concern_x_visibility",
+    "stakes_concern_x_stakes",
+    "clarity_need_x_ambiguity",
+    "personal_risk_index"
   ],
   "policy_order": [
     "AUTO_EXECUTE",
@@ -13,22 +23,56 @@
     "ASK_FIRST"
   ],
   "sklearn_params": {
-    "C": 1.0,
-    "class_weight": null,
-    "dual": false,
-    "fit_intercept": true,
-    "intercept_scaling": 1,
-    "l1_ratio": null,
-    "max_iter": 2000,
-    "multi_class": "deprecated",
-    "n_jobs": null,
-    "penalty": "l2",
-    "random_state": 42,
-    "solver": "lbfgs",
-    "tol": 0.0001,
-    "verbose": 0,
-    "warm_start": false
+    "memory": null,
+    "steps": [
+      [
+        "standardscaler",
+        "StandardScaler()"
+      ],
+      [
+        "logisticregression",
+        "LogisticRegression(C=0.1, max_iter=5000, random_state=42)"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "standardscaler": "StandardScaler()",
+    "logisticregression": "LogisticRegression(C=0.1, max_iter=5000, random_state=42)",
+    "standardscaler__copy": true,
+    "standardscaler__with_mean": true,
+    "standardscaler__with_std": true,
+    "logisticregression__C": 0.1,
+    "logisticregression__class_weight": null,
+    "logisticregression__dual": false,
+    "logisticregression__fit_intercept": true,
+    "logisticregression__intercept_scaling": 1,
+    "logisticregression__l1_ratio": null,
+    "logisticregression__max_iter": 5000,
+    "logisticregression__multi_class": "deprecated",
+    "logisticregression__n_jobs": null,
+    "logisticregression__penalty": "l2",
+    "logisticregression__random_state": 42,
+    "logisticregression__solver": "lbfgs",
+    "logisticregression__tol": 0.0001,
+    "logisticregression__verbose": 0,
+    "logisticregression__warm_start": false
   },
-  "n_train": 1800,
-  "n_test": 450
+  "n_train": 39980,
+  "n_test": 10050,
+  "best_params": {
+    "logisticregression__C": 0.1,
+    "logisticregression__class_weight": null
+  },
+  "cv_f1_macro": 0.90986213398832,
+  "test_metrics": {
+    "accuracy": 0.9240796019900498,
+    "precision_macro": 0.908475831619997,
+    "recall_macro": 0.9074632390644283,
+    "f1_macro": 0.9079460578162037,
+    "f1_weighted": 0.9238805547532417,
+    "n_samples": 10050,
+    "unsafe_auto_rate": 0.03820566432237217
+  },
+  "train_accuracy": 0.9276388194097048,
+  "test_accuracy": 0.9240796019900498
 }

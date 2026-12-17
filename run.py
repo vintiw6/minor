@@ -10,13 +10,17 @@ Commands:
     validate     Validate actions + preferences, save a validation report
     dataset      Build the merged modeling dataset (data/processed/modeling_dataset.csv)
     eda          Run EDA, save figures + summary to results/
-    train        Train both models, save to models/
+    train        Tune + train all models, save to models/
     evaluate     Full model comparison + confusion matrices + per-app metrics
     interpret    Coefficients, feature importance, tree diagram, statements
     crossapp     Cross-app (leave-one-app-out) generalization evaluation
     rules        Extract & rank design rules from the decision tree
     experiment   Baseline-vs-learned-policy simulation experiment
     agent        Run the CLI agent demo scenario
+    noise        Synthetic-noise robustness sweep (results/tables/noise_sweep.csv)
+    personalize  Personalization experiment (results/tables/personalization.csv)
+    extras       Run noise + personalize
+    plots        Save all statistics plots to results/plots/ (run after `all`)
     google-auth  Sign in to Google once (Gmail drafts, Calendar, Tasks) for real mode
     form         Generate a Google Form for the preference study  [--n 10]
     import-forms Import a Google Forms response CSV               <responses.csv>
@@ -48,6 +52,9 @@ COMMANDS = {
     "rules": "src.evaluation.design_rules",
     "experiment": "src.experiments.simulation",
     "agent": "src.agent.orchestrator",
+    "noise": "src.evaluation.noise_sweep",
+    "personalize": "src.models.personalization",
+    "plots": "src.evaluation.plots",
     "google-auth": "src.integrations.google_auth",
 }
 
@@ -59,8 +66,17 @@ ARG_COMMANDS = {
 
 PIPELINE_ORDER = [
     "actions", "synthetic", "validate", "dataset", "eda",
-    "train", "evaluate", "interpret", "crossapp", "rules", "experiment", "agent",
+    "train", "evaluate", "interpret", "crossapp", "rules", "experiment", "personalize", "plots", "agent",
 ]
+
+# Optional research extras (slower; kept out of `all` so the core pipeline stays reliable).
+EXTRAS_ORDER = ["noise", "personalize"]
+
+
+def _run_steps(steps: list[str]) -> None:
+    for step in steps:
+        print(f"\n{'=' * 70}\nSTEP: {step}\n{'=' * 70}")
+        _run_module(COMMANDS[step])
 
 
 def main() -> None:
@@ -69,7 +85,7 @@ def main() -> None:
         _run_module(module, lead + sys.argv[2:])
         return
 
-    if len(sys.argv) != 2 or sys.argv[1] not in {*COMMANDS, "all", "app"}:
+    if len(sys.argv) != 2 or sys.argv[1] not in {*COMMANDS, "all", "app", "extras"}:
         print(__doc__)
         sys.exit(1)
 
@@ -80,13 +96,14 @@ def main() -> None:
         return
 
     if command == "all":
-        for step in PIPELINE_ORDER:
-            print(f"\n{'=' * 70}\nSTEP: {step}\n{'=' * 70}")
-            _run_module(COMMANDS[step])
+        _run_steps(PIPELINE_ORDER)
+        return
+
+    if command == "extras":
+        _run_steps(EXTRAS_ORDER)
         return
 
     _run_module(COMMANDS[command])
-
 
 
 if __name__ == "__main__":

@@ -1,0 +1,77 @@
+{
+  "name": "logistic_regression_baseline_calibrated",
+  "trained_at_utc": "2026-12-17T12:35:44.085160+00:00",
+  "feature_columns": [
+    "reversibility",
+    "third_party_visibility",
+    "stakes",
+    "ambiguity"
+  ],
+  "policy_order": [
+    "AUTO_EXECUTE",
+    "NOTIFY",
+    "ASK_FIRST"
+  ],
+  "sklearn_params": {
+    "cv": [
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  100   101   102 ... 39947 39948 39949]"
+      ],
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  150   151   152 ... 39797 39798 39799]"
+      ],
+      [
+        "[    0     1     2 ... 39977 39978 39979]",
+        "[  200   201   202 ... 39847 39848 39849]"
+      ],
+      [
+        "[   50    51    52 ... 39977 39978 39979]",
+        "[    0     1     2 ... 39897 39898 39899]"
+      ],
+      [
+        "[    0     1     2 ... 39947 39948 39949]",
+        "[   50    51    52 ... 39977 39978 39979]"
+      ]
+    ],
+    "ensemble": "auto",
+    "estimator__memory": null,
+    "estimator__steps": [
+      [
+        "standardscaler",
+        "StandardScaler()"
+      ],
+      [
+        "logisticregression",
+        "LogisticRegression(C=0.1, class_weight='balanced', max_iter=5000,\n                   random_state=42)"
+      ]
+    ],
+    "estimator__transform_input": null,
+    "estimator__verbose": false,
+    "estimator__standardscaler": "StandardScaler()",
+    "estimator__logisticregression": "LogisticRegression(C=0.1, class_weight='balanced', max_iter=5000,\n                   random_state=42)",
+    "estimator__standardscaler__copy": true,
+    "estimator__standardscaler__with_mean": true,
+    "estimator__standardscaler__with_std": true,
+    "estimator__logisticregression__C": 0.1,
+    "estimator__logisticregression__class_weight": "balanced",
+    "estimator__logisticregression__dual": false,
+    "estimator__logisticregression__fit_intercept": true,
+    "estimator__logisticregression__intercept_scaling": 1,
+    "estimator__logisticregression__l1_ratio": null,
+    "estimator__logisticregression__max_iter": 5000,
+    "estimator__logisticregression__multi_class": "deprecated",
+    "estimator__logisticregression__n_jobs": null,
+    "estimator__logisticregression__penalty": "l2",
+    "estimator__logisticregression__random_state": 42,
+    "estimator__logisticregression__solver": "lbfgs",
+    "estimator__logisticregression__tol": 0.0001,
+    "estimator__logisticregression__verbose": 0,
+    "estimator__logisticregression__warm_start": false,
+    "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.1, class_weight='balanced',\n                                    max_iter=5000, random_state=42))])",
+    "method": "sigmoid",
+    "n_jobs": null
+  },
+  "base_model": "logistic_regression_baseline"
+}

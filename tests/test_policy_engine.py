@@ -46,3 +46,24 @@ def test_high_risk_features_favor_ask_first(trained_models_dir):
     engine = _engine(trained_models_dir)
     decision = engine.decide({"reversibility": 0, "third_party_visibility": 2, "stakes": 2, "ambiguity": 2})
     assert decision.raw_model_policy == Policy.ASK_FIRST.value
+
+
+def test_profile_changes_decision_direction(trained_models_dir):
+    """A very cautious profile should never be MORE likely to auto-execute than a
+    very automation-friendly one for the same action."""
+    from src.features.encoding import PROFILE_FEATURES
+
+    engine = PolicyEngine(model_name="logistic_regression", models_dir=trained_models_dir,
+                          confidence_threshold=0.0)
+    action = {"reversibility": 1, "third_party_visibility": 1, "stakes": 1, "ambiguity": 1}
+    cautious = {f: 5.0 for f in PROFILE_FEATURES} | {"automation_comfort": 1.0}
+    relaxed = {f: 1.0 for f in PROFILE_FEATURES} | {"automation_comfort": 5.0}
+    p_auto_cautious = engine.decide(action, profile=cautious).probabilities["AUTO_EXECUTE"]
+    p_auto_relaxed = engine.decide(action, profile=relaxed).probabilities["AUTO_EXECUTE"]
+    assert p_auto_relaxed >= p_auto_cautious
+
+
+def test_engine_works_without_profile(trained_models_dir):
+    engine = _engine(trained_models_dir)
+    d = engine.decide({"reversibility": 2, "third_party_visibility": 0, "stakes": 0, "ambiguity": 0})
+    assert d.raw_model_policy in ("AUTO_EXECUTE", "NOTIFY", "ASK_FIRST")

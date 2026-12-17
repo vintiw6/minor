@@ -1,4 +1,13 @@
-lower reversibility increases the model's predicted likelihood of ASK_FIRST (coefficient=-0.850).
-Higher third-party visibility increases the model's predicted likelihood of ASK_FIRST (coefficient=1.010).
-Higher stakes increases the model's predicted likelihood of ASK_FIRST (coefficient=1.150).
-Higher ambiguity increases the model's predicted likelihood of ASK_FIRST (coefficient=0.799).
+Higher reversibility increases the model's predicted likelihood of ASK_FIRST (coefficient=0.107).
+Higher third-party visibility increases the model's predicted likelihood of ASK_FIRST (coefficient=0.596).
+Higher stakes increases the model's predicted likelihood of ASK_FIRST (coefficient=1.081).
+lower ambiguity increases the model's predicted likelihood of ASK_FIRST (coefficient=-0.222).
+lower comfort with automation increases the model's predicted likelihood of ASK_FIRST (coefficient=-3.096).
+Higher concern about undoing actions increases the model's predicted likelihood of ASK_FIRST (coefficient=0.071).
+Higher privacy concern increases the model's predicted likelihood of ASK_FIRST (coefficient=0.189).
+Higher concern about consequences increases the model's predicted likelihood of ASK_FIRST (coefficient=0.164).
+A higher undo concern combined with higher irreversibility increases the model's predicted likelihood of ASK_FIRST (coefficient=1.790).
+A higher privacy concern combined with higher visibility increases the model's predicted likelihood of ASK_FIRST (coefficient=1.254).
+A higher stakes concern combined with higher stakes increases the model's predicted likelihood of ASK_FIRST (coefficient=1.362).
+A higher clarity need combined with higher ambiguity increases the model's predicted likelihood of ASK_FIRST (coefficient=1.165).
+A higher personal risk index (concern-weighted action risk) increases the model's predicted likelihood of ASK_FIRST (coefficient=1.807).

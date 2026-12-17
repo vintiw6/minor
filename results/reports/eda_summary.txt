@@ -1,35 +1,35 @@
 === EDA Summary ===
-Total rows: 2250
+Total rows: 50030
 
 Policy distribution:
 policy_preference
-AUTO_EXECUTE    1189
-NOTIFY           608
-ASK_FIRST        453
+AUTO_EXECUTE    27013
+NOTIFY          11427
+ASK_FIRST       11590
 
 Policy distribution by application (row-normalized):
 policy_preference  AUTO_EXECUTE  NOTIFY  ASK_FIRST
 application                                       
-calendar                  0.485   0.299      0.216
-email                     0.494   0.246      0.260
-tasks                     0.611   0.265      0.124
+calendar                  0.475   0.267      0.257
+email                     0.509   0.214      0.277
+tasks                     0.641   0.202      0.157
 
 Mean policy index (0=Auto,1=Notify,2=Ask) by feature level:
 level                       0      1      2
 feature                                    
-ambiguity               0.408  1.225  0.733
-reversibility           1.638  0.738  0.094
-stakes                  0.198  1.089  1.717
-third_party_visibility  0.130  0.686  1.687
+ambiguity               0.409  1.271  0.809
+reversibility           1.680  0.796  0.056
+stakes                  0.175  1.175  1.779
+third_party_visibility  0.097  0.748  1.734
 
 Correlation of each feature with the Auto->Notify->Ask ordering:
-stakes                    0.746
-third_party_visibility    0.738
-ambiguity                 0.363
-reversibility            -0.707
+stakes                    0.767
+third_party_visibility    0.752
+ambiguity                 0.379
+reversibility            -0.722
 
 Interpretation (only reported if actually observed above):
-  - stakes is positively associated with stricter policies (ASK_FIRST) (r=0.75).
-  - third_party_visibility is positively associated with stricter policies (ASK_FIRST) (r=0.74).
-  - ambiguity is positively associated with stricter policies (ASK_FIRST) (r=0.36).
-  - reversibility is negatively associated with stricter policies (ASK_FIRST) (r=-0.71).
+  - stakes is positively associated with stricter policies (ASK_FIRST) (r=0.77).
+  - third_party_visibility is positively associated with stricter policies (ASK_FIRST) (r=0.75).
+  - ambiguity is positively associated with stricter policies (ASK_FIRST) (r=0.38).
+  - reversibility is negatively associated with stricter policies (ASK_FIRST) (r=-0.72).

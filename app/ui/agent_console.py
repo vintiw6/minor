@@ -35,6 +35,91 @@ POLICY_INFO = {
 
 LEVEL = {0: "Low", 1: "Medium", 2: "High"}
 
+POLICY_COLOR = {"AUTO_EXECUTE": "#00a37a", "NOTIFY": "#d99100", "ASK_FIRST": "#e0474c"}
+
+CSS = """
+<style>
+.block-container {padding-top: 4.5rem; max-width: 52rem;}
+#MainMenu, footer {visibility: hidden;}
+.hero {padding: 2.2rem 2rem 1.6rem; border-radius: 1.25rem; margin-bottom: 1.2rem;
+       background: radial-gradient(120% 140% at 0% 0%, #16233a 0%, #1d1a33 55%, #261d1a 100%);
+       border: 1px solid #2a2e3a;}
+.hero h1 {font-size: 2.3rem; line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -0.02em;
+          background: linear-gradient(90deg, #6aabf1, #9887ef); -webkit-background-clip: text;
+          background-clip: text; color: transparent;}
+.hero p {color: #b4b9c6; font-size: 1.05rem; margin: 0;}
+.apps {display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap;}
+.chip {display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .7rem;
+       border-radius: 999px; background: #ffffff14; border: 1px solid #2a2e3a;
+       font-size: .82rem; color: #d6d9e0;}
+.legend {display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .4rem 0 1.2rem;}
+.legend div {background: #1a1d26; border: 1px solid #2a2e3a; border-radius: .9rem; padding: .7rem .85rem;
+             font-size: .82rem; color: #a4a9b6;}
+.legend b {display: block; font-size: .9rem; color: #efefef; margin-bottom: .15rem;}
+.legend i {display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .4rem;}
+.status {font-size: .82rem; color: #9c9c9c; margin: .2rem 0 .8rem;}
+.section-label {font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+                color: #7d8290; margin: .6rem 0 .4rem; font-weight: 600;}
+div[class*="st-key-example_"] button {justify-content: flex-start; text-align: left; min-height: 4.2rem;
+       background: #1a1d26; border: 1px solid #2a2e3a; border-radius: .9rem; transition: all .15s ease;}
+div[class*="st-key-example_"] button > div,
+div[class*="st-key-example_"] button span {justify-content: flex-start; width: 100%; text-align: left;}
+div[class*="st-key-example_"] button p {text-align: left; font-size: .92rem;}
+div[class*="st-key-example_"] button:hover {border-color: #338ced; box-shadow: 0 4px 14px #338ced33;
+       transform: translateY(-1px);}
+div[class*="st-key-card_"] {background: #1a1d26; border-radius: .9rem !important;
+       box-shadow: 0 1px 3px #00000066;}
+div[class*="st-key-card_AUTO_EXECUTE"] {border-left: 4px solid #00a37a !important;}
+div[class*="st-key-card_NOTIFY"] {border-left: 4px solid #d99100 !important;}
+div[class*="st-key-card_ASK_FIRST"] {border-left: 4px solid #e0474c !important;}
+.badge {display: inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .75rem;
+        font-weight: 600; color: #fff; margin-left: .4rem;}
+.card-head {display: flex; justify-content: space-between; align-items: center;
+            font-size: .8rem; color: #9c9c9c;}
+/* Force dark everywhere, even if Streamlit itself runs in light mode */
+.stApp, [data-testid="stHeader"], [data-testid="stBottom"], [data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {background: #0f1117 !important; color: #efefef;}
+[data-testid="stSidebar"], [data-testid="stSidebarContent"] {background: #1a1d26 !important; color: #efefef;}
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li, [data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] h3, .stApp h1, .stApp h2, .stApp h3 {color: #efefef;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p,
+[data-testid="stMarkdownContainer"] blockquote, [data-testid="stMarkdownContainer"] blockquote p {color: #9c9c9c !important;}
+[data-testid="stHeader"] button, [data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stExpandSidebarButton"] {color: #9c9c9c !important;}
+button[data-testid="stBaseButton-secondary"], a[data-testid="stBaseLinkButton-secondary"] {
+       background: #1a1d26 !important; color: #efefef !important; border: 1px solid #2a2e3a !important;}
+button[data-testid="stBaseButton-secondary"]:hover, a[data-testid="stBaseLinkButton-secondary"]:hover {
+       border-color: #338ced !important; color: #ffffff !important;}
+button[data-testid="stBaseButton-primary"] {background: #338ced !important; border-color: #338ced !important;
+       color: #ffffff !important;}
+[data-testid="stExpander"] details {background: #151821 !important; border: 1px solid #2a2e3a !important;}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {color: #efefef !important;}
+[data-testid="stExpander"] summary:hover {background: #1f2330 !important;}
+[data-testid="stMetric"] *, [data-testid="stMetricLabel"] * {color: #efefef !important;}
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div {background: #1a1d26 !important;
+       border-color: #2a2e3a !important;}
+[data-testid="stChatInput"] textarea {background: transparent !important; color: #efefef !important;
+       caret-color: #efefef;}
+[data-testid="stChatInput"] textarea::placeholder {color: #7d8290 !important;}
+[data-testid="stChatInput"] button {background: #2a2e3a !important; color: #efefef !important;}
+[data-testid="stChatMessageAvatarAssistant"] {background: #1a1d26 !important; border: 1px solid #2a2e3a;}
+[data-testid="stAlertContainer"] {background: #2b2412 !important; color: #f2d488 !important;}
+[data-testid="stAlertContainer"] p {color: #f2d488 !important;}
+.stApp .hero h1 {color: transparent !important;}
+.stApp .hero p {color: #b4b9c6 !important;}
+div[class*="st-key-card_"] {border-top: 1px solid #2a2e3a !important; border-right: 1px solid #2a2e3a !important;
+       border-bottom: 1px solid #2a2e3a !important;}
+[data-testid="stExpander"], [data-testid="stExpanderDetails"] {color: #efefef !important; border-color: #2a2e3a !important;}
+[data-testid="stChatInput"] *, [data-testid="stChatInput"] {border-color: #2a2e3a !important; outline: none !important;}
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stSidebarCollapseButton"] {color: #9c9c9c !important;}
+[data-testid="stChatMessage"] > div:first-child:not([data-testid="stChatMessageAvatarUser"]) {
+       background: #1a1d26 !important; border: 1px solid #2a2e3a !important;}
+[data-testid="stChatMessage"] {background: transparent;}
+[data-testid="stChatInput"] textarea {font-size: 1rem;}
+</style>
+"""
+
 _COMPOSE_TYPES = {"send_email_internal", "send_email_external", "draft_email", "reply_email", "forward_email"}
 
 
@@ -273,8 +358,13 @@ def _render_trace(trace):
     action = trace.action
     icon, app_label = APP_INFO.get(action.application, ("⚙️", action.application.title()))
 
-    with st.container(border=True):
-        st.caption(f"{icon} {app_label} · {_humanize(action.action_type)}")
+    policy = trace.decision.policy
+    _, p_label, _ = POLICY_INFO.get(policy, ("", policy, ""))
+    with st.container(border=True, key=f"card_{policy}_{action.action_id}"):
+        st.markdown(
+            f'<div class="card-head"><span>{icon} {app_label} · {_humanize(action.action_type)}</span>'
+            f'<span class="badge" style="background:{POLICY_COLOR.get(policy, "#888")}">{p_label}</span></div>',
+            unsafe_allow_html=True)
         st.markdown(_headline(trace))
 
         fields, warnings = _understood(action)
@@ -352,10 +442,11 @@ def _render_status():
     if settings.use_real_google:
         where = "🟢 Connected to your Google account"
     elif settings.integration_mode == "real":
-        where = "⚠️ Not signed in to Google — using practice mode (run `python run.py google-auth`)"
+        where = "⚠️ Not signed in to Google — using practice mode (run <code>python run.py google-auth</code>)"
     else:
         where = "🧪 Practice mode — nothing leaves this computer"
-    st.caption(where)
+    brain = f"Gemini ({settings.gemini_model})" if settings.use_gemini else "keyword rules"
+    st.markdown(f'<div class="status">{where} · reads requests with {brain}</div>', unsafe_allow_html=True)
     for app, err in last_errors.items():
         st.error(f"{APP_INFO.get(app, ('', app))[1]} couldn't connect, so practice mode was used: {err}")
 
@@ -412,13 +503,29 @@ def _run(request: str) -> None:
     st.session_state.agent_history.append({"request": request, "traces": traces, "info": agent.last_plan_info})
 
 
+def _hero():
+    chips = "".join(f'<span class="chip">{icon} {label}</span>' for icon, label in APP_INFO.values())
+    st.markdown(
+        '<div class="hero"><h1>What can I do for you?</h1>'
+        "<p>Tell me what you need across your email, calendar and to-dos. Safe steps happen "
+        "right away; anything risky waits for your OK.</p>"
+        f'<div class="apps">{chips}</div></div>', unsafe_allow_html=True)
+
+
+def _legend():
+    items = "".join(
+        f'<div><b><i style="background:{POLICY_COLOR[k]}"></i>{label}</b>{meaning}</div>'
+        for k, (_, label, meaning) in POLICY_INFO.items())
+    st.markdown(f'<div class="legend">{items}</div>', unsafe_allow_html=True)
+
+
 def render():
-    st.set_page_config(page_title="Agent", page_icon="🤖", layout="centered")
+    st.markdown(CSS, unsafe_allow_html=True)
     st.session_state.setdefault("agent_history", [])
     _render_sidebar()
 
     if not models_are_trained():
-        st.title("🤖 Agent")
+        _hero()
         st.warning("No trained models found. Run `python run.py train` first.")
         return
 
@@ -426,18 +533,23 @@ def render():
     history = st.session_state.agent_history
 
     if not history and not prompt:
-        st.title("What can I do for you?")
-        st.markdown("I can handle your **email**, **calendar** and **to-dos**. Safe things I just do; "
-                    "anything risky, I'll check with you first.")
+        _hero()
         _render_status()
-        st.write("")
+        st.markdown('<div class="section-label">How I decide</div>', unsafe_allow_html=True)
+        _legend()
+        st.markdown('<div class="section-label">Try one of these</div>', unsafe_allow_html=True)
+        cols = st.columns(2)
         for i, (icon, text) in enumerate(EXAMPLES):
-            if st.button(f"{icon}  {text}", key=f"example_{i}", width="stretch"):
+            if cols[i % 2].button(f"{icon}  {text}", key=f"example_{i}", width="stretch"):
                 _run(text)
                 st.rerun()
         return
 
-    st.title("🤖 Agent")
+    head, new = st.columns([4, 1], vertical_alignment="center")
+    head.markdown("### 🤖 Agent")
+    if new.button("＋ New chat", width="stretch"):
+        st.session_state.agent_history = []
+        st.rerun()
     _render_status()
     if prompt:
         _run(prompt)

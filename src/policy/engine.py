@@ -15,8 +15,10 @@ import numpy as np
 
 from config import settings
 from src.data.schema import FEATURE_DESCRIPTIONS, POLICY_ORDER, Policy
-from src.features.encoding import FEATURE_COLUMNS
-from src.models.train import load_model, load_model_metadata
+from src.features.encoding import ACTION_FEATURES, NEUTRAL_PROFILE, PROFILE_FEATURES, feature_row
+from src.models.train import feature_columns_for, load_model, load_model_metadata
+
+FEATURE_COLUMNS = ACTION_FEATURES  # the per-action inputs a caller must supply
 
 _FEATURE_LABELS = {
     "reversibility": {0: "low reversibility (hard to undo)", 1: "medium reversibility", 2: "high reversibility (easy to undo)"},
@@ -80,7 +82,9 @@ class PolicyEngine:
     """Loads a trained model once and turns feature dicts into decisions."""
 
     def __init__(self, model_name: str | None = None, models_dir=None,
-                 confidence_threshold: float | None = None):
+                 confidence_threshold: float | None = None, profile: dict | None = None):
+        """`profile`: the user's self-report scales (1-5, see PROFILE_FEATURES). Missing
+        scales default to the neutral midpoint 3.0, i.e. an "average" user."""
         self.model_name = model_name or settings.default_model
         self.models_dir = models_dir or settings.models_dir
         self.confidence_threshold = (
@@ -88,8 +92,15 @@ class PolicyEngine:
         )
         self.model = load_model(self.model_name, self.models_dir)
         self.metadata = load_model_metadata(self.model_name, self.models_dir)
+        self.profile = {**NEUTRAL_PROFILE, **(profile or {})}
+        self.input_columns = self.metadata.get("feature_columns") or feature_columns_for(self.model_name)
+        n_in = getattr(self.model, "n_features_in_", None)
+        if n_in is not None and n_in != len(self.input_columns):  # metadata from an older run
+            self.input_columns = ACTION_FEATURES if n_in == len(ACTION_FEATURES) else feature_columns_for(self.model_name)
 
-    def decide(self, features: dict) -> PolicyDecision:
+    def decide(self, features: dict, profile: dict | None = None) -> PolicyDecision:
+        """`features`: the action's 4 features (0/1/2). Profile scales may be passed in
+        `profile` or inside `features`; otherwise the engine's profile is used."""
         missing = [f for f in FEATURE_COLUMNS if f not in features]
         if missing:
             # Missing features: cannot trust the model at all -> conservative fallback.
@@ -117,7 +128,9 @@ class PolicyEngine:
                 feature_values=features,
             )
 
-        X = np.array([[features[f] for f in FEATURE_COLUMNS]], dtype=float)
+        person = {**self.profile, **{k: features[k] for k in PROFILE_FEATURES if k in features}, **(profile or {})}
+        action = {f: features[f] for f in FEATURE_COLUMNS}
+        X = np.array([feature_row(action, person, self.input_columns)], dtype=float)
         proba = self.model.predict_proba(X)[0]
         pred_idx = int(np.argmax(proba))
         raw_policy = POLICY_ORDER[pred_idx]

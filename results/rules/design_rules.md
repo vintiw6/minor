@@ -1,10 +1,163 @@
 | Condition | Predicted Policy | Support | Confidence | Evidence |
 |---|---|---|---|---|
-| reversibility is High AND third-party visibility is Low AND stakes is Low AND ambiguity is Low | AUTO_EXECUTE | 504 | 95% | Decision Tree leaf: n=504, confidence=95% |
-| reversibility is High AND third-party visibility is Medium or High AND stakes is Low | AUTO_EXECUTE | 108 | 87% | Decision Tree leaf: n=108, confidence=87% |
-| reversibility is High AND third-party visibility is Low AND stakes is Low AND ambiguity is Medium or High | AUTO_EXECUTE | 36 | 86% | Decision Tree leaf: n=36, confidence=86% |
-| reversibility is Low or Medium AND third-party visibility is Low AND stakes is Low | AUTO_EXECUTE | 144 | 85% | Decision Tree leaf: n=144, confidence=85% |
-| reversibility is Low AND third-party visibility is High AND stakes is Medium or High AND ambiguity is Medium or High | ASK_FIRST | 180 | 82% | Decision Tree leaf: n=180, confidence=82% |
-| reversibility is Low AND third-party visibility is High AND stakes is Medium or High AND ambiguity is Low | ASK_FIRST | 108 | 72% | Decision Tree leaf: n=108, confidence=72% |
-| reversibility is Medium or High AND third-party visibility is High AND stakes is High | ASK_FIRST | 36 | 64% | Decision Tree leaf: n=36, confidence=64% |
-| reversibility is Low or Medium AND third-party visibility is Medium or High AND stakes is Low AND ambiguity is High | NOTIFY | 72 | 61% | Decision Tree leaf: n=72, confidence=61% |
+| automation comfort > 3.83 AND undo concern <= 3.17 AND privacy concern <= 2.50 AND undo concern x irreversibility <= 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 593 | 100% | Decision Tree leaf: n=593, confidence=100% |
+| automation comfort > 3.50 AND undo concern <= 4.83 AND undo concern x irreversibility > 1.83 AND stakes concern x stakes <= 2.17 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 480 | 100% | Decision Tree leaf: n=480, confidence=100% |
+| 2.83 < automation comfort <= 3.83 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 356 | 100% | Decision Tree leaf: n=356, confidence=100% |
+| automation comfort <= 1.50 AND undo concern <= 3.17 AND privacy concern <= 2.83 AND personal risk index <= 0.83 | AUTO_EXECUTE | 224 | 100% | Decision Tree leaf: n=224, confidence=100% |
+| automation comfort > 3.83 AND undo concern > 3.17 AND clarity need x ambiguity > 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 78 | 100% | Decision Tree leaf: n=78, confidence=100% |
+| ambiguity is High AND 2.50 < automation comfort <= 3.83 AND clarity need x ambiguity <= 9.67 AND personal risk index > 13.67 | NOTIFY | 38 | 100% | Decision Tree leaf: n=38, confidence=100% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern <= 3.50 AND 4.50 < personal risk index <= 5.00 | AUTO_EXECUTE | 34 | 100% | Decision Tree leaf: n=34, confidence=100% |
+| automation comfort <= 1.83 AND stakes concern <= 3.17 AND clarity need <= 4.83 AND 5.00 < personal risk index <= 5.33 | NOTIFY | 33 | 100% | Decision Tree leaf: n=33, confidence=100% |
+| 3.17 < automation comfort <= 3.50 AND undo concern <= 4.83 AND clarity need > 3.17 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 31 | 100% | Decision Tree leaf: n=31, confidence=100% |
+| automation comfort > 4.50 AND undo concern x irreversibility > 4.67 AND privacy concern x visibility <= 4.33 AND 13.67 < personal risk index <= 15.83 | NOTIFY | 31 | 100% | Decision Tree leaf: n=31, confidence=100% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern > 3.17 AND undo concern x irreversibility > 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 28 | 100% | Decision Tree leaf: n=28, confidence=100% |
+| 3.17 < automation comfort <= 3.50 AND undo concern <= 4.83 AND stakes concern > 3.17 AND clarity need <= 3.17 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 23 | 100% | Decision Tree leaf: n=23, confidence=100% |
+| reversibility is Low AND ambiguity is Low or Medium AND automation comfort <= 3.17 AND 14.33 < personal risk index <= 22.33 | ASK_FIRST | 3936 | 100% | Decision Tree leaf: n=3936, confidence=100% |
+| automation comfort > 3.83 AND clarity need <= 3.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 456 | 100% | Decision Tree leaf: n=456, confidence=100% |
+| automation comfort > 2.17 AND stakes concern > 2.50 AND undo concern x irreversibility > 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 380 | 100% | Decision Tree leaf: n=380, confidence=100% |
+| automation comfort > 3.83 AND undo concern <= 3.17 AND privacy concern > 2.50 AND undo concern x irreversibility <= 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 183 | 100% | Decision Tree leaf: n=183, confidence=100% |
+| automation comfort > 1.83 AND stakes concern <= 4.83 AND clarity need > 1.83 AND undo concern x irreversibility <= 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 11786 | 99% | Decision Tree leaf: n=11786, confidence=99% |
+| automation comfort > 3.50 AND undo concern <= 4.83 AND undo concern x irreversibility > 1.83 AND stakes concern x stakes > 2.17 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 130 | 99% | Decision Tree leaf: n=130, confidence=99% |
+| automation comfort > 1.83 AND stakes concern > 4.83 AND clarity need <= 3.17 AND undo concern x irreversibility <= 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 995 | 99% | Decision Tree leaf: n=995, confidence=99% |
+| automation comfort > 1.83 AND stakes concern <= 4.83 AND clarity need <= 1.83 AND undo concern x irreversibility <= 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 898 | 99% | Decision Tree leaf: n=898, confidence=99% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility <= 2.50 AND privacy concern x visibility <= 2.50 AND personal risk index <= 2.83 | AUTO_EXECUTE | 732 | 99% | Decision Tree leaf: n=732, confidence=99% |
+| stakes is High AND 3.83 < automation comfort <= 4.83 AND 19.17 < personal risk index <= 23.33 | ASK_FIRST | 267 | 99% | Decision Tree leaf: n=267, confidence=99% |
+| automation comfort > 3.50 AND undo concern <= 4.83 AND undo concern x irreversibility <= 1.83 AND privacy concern x visibility <= 2.50 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 190 | 99% | Decision Tree leaf: n=190, confidence=99% |
+| automation comfort <= 1.50 AND 2.83 < undo concern <= 3.17 AND privacy concern > 2.83 AND personal risk index <= 0.83 | AUTO_EXECUTE | 168 | 99% | Decision Tree leaf: n=168, confidence=99% |
+| automation comfort <= 2.17 AND privacy concern > 2.50 AND stakes concern <= 3.83 AND clarity need <= 3.50 AND 5.33 < personal risk index <= 7.00 | NOTIFY | 238 | 99% | Decision Tree leaf: n=238, confidence=99% |
+| reversibility is Low AND ambiguity is Low or Medium AND automation comfort <= 3.17 AND personal risk index > 22.33 | ASK_FIRST | 666 | 99% | Decision Tree leaf: n=666, confidence=99% |
+| ambiguity is Low or Medium AND 3.17 < automation comfort <= 3.83 AND undo concern x irreversibility > 3.83 AND personal risk index > 17.00 | ASK_FIRST | 466 | 98% | Decision Tree leaf: n=466, confidence=98% |
+| automation comfort > 4.50 AND undo concern <= 3.17 AND undo concern x irreversibility > 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 422 | 98% | Decision Tree leaf: n=422, confidence=98% |
+| reversibility is Medium or High AND ambiguity is Low or Medium AND automation comfort <= 2.83 AND personal risk index > 14.33 | ASK_FIRST | 984 | 98% | Decision Tree leaf: n=984, confidence=98% |
+| ambiguity is Low or Medium AND automation comfort <= 2.50 AND clarity need x ambiguity <= 4.17 AND 13.67 < personal risk index <= 14.33 | ASK_FIRST | 247 | 98% | Decision Tree leaf: n=247, confidence=98% |
+| automation comfort <= 1.50 AND undo concern > 3.17 AND clarity need <= 3.50 AND personal risk index <= 0.83 | AUTO_EXECUTE | 42 | 98% | Decision Tree leaf: n=42, confidence=98% |
+| third-party visibility is High AND 1.83 < automation comfort <= 2.50 AND stakes concern x stakes > 2.17 AND 11.00 < personal risk index <= 13.67 | ASK_FIRST | 75 | 97% | Decision Tree leaf: n=75, confidence=97% |
+| 2.17 < automation comfort <= 2.83 AND undo concern x irreversibility <= 4.17 AND privacy concern x visibility <= 4.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 299 | 97% | Decision Tree leaf: n=299, confidence=97% |
+| stakes is Low or Medium AND automation comfort > 4.17 AND privacy concern <= 2.83 AND 10.33 < personal risk index <= 11.33 | AUTO_EXECUTE | 159 | 97% | Decision Tree leaf: n=159, confidence=97% |
+| 2.50 < automation comfort <= 3.17 AND privacy concern <= 4.17 AND clarity need > 3.17 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 129 | 97% | Decision Tree leaf: n=129, confidence=97% |
+| automation comfort > 3.83 AND clarity need > 3.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 96 | 97% | Decision Tree leaf: n=96, confidence=97% |
+| ambiguity is Low or Medium AND 3.83 < automation comfort <= 4.17 AND undo concern x irreversibility > 3.17 AND 11.33 < personal risk index <= 13.67 | NOTIFY | 82 | 96% | Decision Tree leaf: n=82, confidence=96% |
+| ambiguity is Low or Medium AND automation comfort <= 1.50 AND stakes concern x stakes <= 1.33 AND 7.00 < personal risk index <= 11.00 | NOTIFY | 97 | 96% | Decision Tree leaf: n=97, confidence=96% |
+| reversibility is Medium or High AND automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND privacy concern x visibility > 4.17 AND 13.67 < personal risk index <= 14.67 | NOTIFY | 73 | 96% | Decision Tree leaf: n=73, confidence=96% |
+| 4.50 < automation comfort <= 4.83 AND stakes concern x stakes <= 3.17 AND clarity need x ambiguity > 3.50 AND 11.33 < personal risk index <= 13.67 | AUTO_EXECUTE | 44 | 96% | Decision Tree leaf: n=44, confidence=96% |
+| ambiguity is High AND automation comfort <= 2.50 AND personal risk index > 15.33 | ASK_FIRST | 22 | 96% | Decision Tree leaf: n=22, confidence=96% |
+| automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND clarity need x ambiguity > 0.67 AND 14.67 < personal risk index <= 17.33 | NOTIFY | 362 | 95% | Decision Tree leaf: n=362, confidence=95% |
+| automation comfort <= 1.50 AND undo concern <= 2.83 AND privacy concern > 2.83 AND personal risk index <= 0.83 | AUTO_EXECUTE | 126 | 95% | Decision Tree leaf: n=126, confidence=95% |
+| stakes is High AND 3.83 < automation comfort <= 4.83 AND personal risk index > 23.33 | ASK_FIRST | 21 | 95% | Decision Tree leaf: n=21, confidence=95% |
+| automation comfort <= 1.83 AND stakes concern x stakes > 2.17 AND 11.50 < personal risk index <= 13.67 | ASK_FIRST | 369 | 95% | Decision Tree leaf: n=369, confidence=95% |
+| automation comfort > 2.17 AND stakes concern <= 2.50 AND undo concern x irreversibility > 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 40 | 95% | Decision Tree leaf: n=40, confidence=95% |
+| automation comfort > 3.50 AND undo concern <= 4.83 AND undo concern x irreversibility <= 1.83 AND privacy concern x visibility > 2.50 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 20 | 95% | Decision Tree leaf: n=20, confidence=95% |
+| 3.83 < automation comfort <= 4.50 AND undo concern <= 3.17 AND undo concern x irreversibility > 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 212 | 95% | Decision Tree leaf: n=212, confidence=95% |
+| 1.50 < automation comfort <= 2.83 AND 7.00 < personal risk index <= 10.00 | NOTIFY | 2111 | 94% | Decision Tree leaf: n=2111, confidence=94% |
+| 3.17 < automation comfort <= 3.50 AND undo concern <= 4.83 AND stakes concern <= 3.17 AND clarity need <= 3.17 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 54 | 94% | Decision Tree leaf: n=54, confidence=94% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility <= 2.50 AND privacy concern x visibility > 2.50 AND personal risk index <= 2.83 | AUTO_EXECUTE | 36 | 94% | Decision Tree leaf: n=36, confidence=94% |
+| 2.17 < automation comfort <= 2.50 AND stakes concern <= 3.17 AND clarity need > 3.83 AND 5.00 < personal risk index <= 5.83 | AUTO_EXECUTE | 36 | 94% | Decision Tree leaf: n=36, confidence=94% |
+| 2.17 < automation comfort <= 2.50 AND undo concern <= 2.83 AND 5.83 < personal risk index <= 7.00 | NOTIFY | 35 | 94% | Decision Tree leaf: n=35, confidence=94% |
+| 2.50 < automation comfort <= 3.83 AND undo concern x irreversibility <= 8.33 AND stakes concern x stakes <= 4.83 AND 11.00 < personal risk index <= 13.00 | NOTIFY | 1136 | 94% | Decision Tree leaf: n=1136, confidence=94% |
+| 2.50 < automation comfort <= 2.83 AND stakes concern <= 3.67 AND stakes concern x stakes > 4.83 AND 11.00 < personal risk index <= 13.67 | ASK_FIRST | 28 | 93% | Decision Tree leaf: n=28, confidence=93% |
+| 3.83 < automation comfort <= 4.50 AND undo concern x irreversibility > 4.67 AND privacy concern x visibility <= 4.33 AND 13.67 < personal risk index <= 15.83 | NOTIFY | 26 | 92% | Decision Tree leaf: n=26, confidence=92% |
+| reversibility is Low AND stakes is Low or Medium AND automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND 13.67 < personal risk index <= 14.67 | AUTO_EXECUTE | 38 | 92% | Decision Tree leaf: n=38, confidence=92% |
+| 2.50 < automation comfort <= 3.17 AND stakes concern > 3.17 AND clarity need <= 2.83 AND privacy concern x visibility <= 4.00 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 72 | 92% | Decision Tree leaf: n=72, confidence=92% |
+| automation comfort <= 1.17 AND stakes concern > 3.17 AND privacy concern x visibility > 1.00 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 24 | 92% | Decision Tree leaf: n=24, confidence=92% |
+| ambiguity is High AND 2.83 < automation comfort <= 3.83 AND privacy concern > 2.50 AND clarity need x ambiguity > 9.67 AND personal risk index > 13.67 | NOTIFY | 24 | 92% | Decision Tree leaf: n=24, confidence=92% |
+| stakes is Low or Medium AND 3.83 < automation comfort <= 4.17 AND undo concern > 3.17 AND personal risk index > 18.00 | ASK_FIRST | 24 | 92% | Decision Tree leaf: n=24, confidence=92% |
+| automation comfort <= 2.17 AND privacy concern > 2.50 AND stakes concern > 3.83 AND clarity need <= 3.50 AND 5.33 < personal risk index <= 7.00 | NOTIFY | 23 | 91% | Decision Tree leaf: n=23, confidence=91% |
+| automation comfort > 3.17 AND undo concern > 4.83 AND 5.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 34 | 91% | Decision Tree leaf: n=34, confidence=91% |
+| stakes is High AND automation comfort > 4.83 AND personal risk index > 19.17 | ASK_FIRST | 45 | 91% | Decision Tree leaf: n=45, confidence=91% |
+| automation comfort > 4.17 AND undo concern > 3.17 AND clarity need x ambiguity <= 2.17 AND 7.00 < personal risk index <= 10.33 | AUTO_EXECUTE | 55 | 91% | Decision Tree leaf: n=55, confidence=91% |
+| ambiguity is Low or Medium AND 3.17 < automation comfort <= 3.83 AND undo concern x irreversibility <= 3.83 AND stakes concern x stakes > 5.00 AND personal risk index > 14.33 | ASK_FIRST | 33 | 91% | Decision Tree leaf: n=33, confidence=91% |
+| 1.50 < automation comfort <= 1.83 AND stakes concern <= 2.83 AND 2.83 < personal risk index <= 3.17 | AUTO_EXECUTE | 22 | 91% | Decision Tree leaf: n=22, confidence=91% |
+| stakes is High AND automation comfort > 3.83 AND privacy concern <= 2.83 AND undo concern x irreversibility > 5.00 AND 18.00 < personal risk index <= 19.17 | ASK_FIRST | 22 | 91% | Decision Tree leaf: n=22, confidence=91% |
+| 3.17 < automation comfort <= 3.83 AND clarity need x ambiguity <= 2.67 AND 9.17 < personal risk index <= 11.00 | NOTIFY | 98 | 91% | Decision Tree leaf: n=98, confidence=91% |
+| automation comfort > 1.83 AND stakes concern > 4.83 AND clarity need > 3.17 AND undo concern x irreversibility <= 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 21 | 90% | Decision Tree leaf: n=21, confidence=90% |
+| automation comfort > 4.83 AND stakes concern x stakes <= 3.17 AND 11.33 < personal risk index <= 13.33 | AUTO_EXECUTE | 181 | 90% | Decision Tree leaf: n=181, confidence=90% |
+| automation comfort <= 1.17 AND undo concern <= 3.17 AND clarity need > 2.83 AND privacy concern x visibility <= 1.00 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 20 | 90% | Decision Tree leaf: n=20, confidence=90% |
+| 2.17 < automation comfort <= 2.83 AND clarity need > 2.17 AND undo concern x irreversibility > 4.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 20 | 90% | Decision Tree leaf: n=20, confidence=90% |
+| 2.83 < automation comfort <= 3.17 AND 8.00 < personal risk index <= 11.00 | NOTIFY | 558 | 90% | Decision Tree leaf: n=558, confidence=90% |
+| ambiguity is Medium or High AND 3.17 < automation comfort <= 3.83 AND undo concern x irreversibility > 2.17 AND 7.00 < personal risk index <= 8.83 | AUTO_EXECUTE | 36 | 89% | Decision Tree leaf: n=36, confidence=89% |
+| 1.17 < automation comfort <= 1.50 AND privacy concern > 3.17 AND clarity need > 2.83 AND 3.17 < personal risk index <= 5.00 | NOTIFY | 27 | 89% | Decision Tree leaf: n=27, confidence=89% |
+| 1.83 < automation comfort <= 2.50 AND stakes concern x stakes <= 2.17 AND 11.00 < personal risk index <= 13.67 | NOTIFY | 244 | 88% | Decision Tree leaf: n=244, confidence=88% |
+| 2.50 < automation comfort <= 3.17 AND privacy concern <= 4.17 AND 2.83 < clarity need <= 3.17 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 61 | 88% | Decision Tree leaf: n=61, confidence=88% |
+| 2.83 < automation comfort <= 3.17 AND undo concern > 1.83 AND undo concern x irreversibility <= 3.83 AND 6.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 52 | 88% | Decision Tree leaf: n=52, confidence=88% |
+| ambiguity is Medium or High AND automation comfort > 4.17 AND undo concern x irreversibility > 4.67 AND 15.83 < personal risk index <= 18.00 | NOTIFY | 81 | 88% | Decision Tree leaf: n=81, confidence=88% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern <= 3.17 AND undo concern x irreversibility > 2.83 AND personal risk index <= 3.17 | AUTO_EXECUTE | 56 | 88% | Decision Tree leaf: n=56, confidence=88% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility > 2.50 AND personal risk index <= 2.83 | AUTO_EXECUTE | 32 | 88% | Decision Tree leaf: n=32, confidence=88% |
+| reversibility is Medium or High AND ambiguity is Low or Medium AND 2.83 < automation comfort <= 3.17 AND personal risk index > 14.33 | ASK_FIRST | 252 | 87% | Decision Tree leaf: n=252, confidence=87% |
+| 1.50 < automation comfort <= 2.83 AND 10.00 < personal risk index <= 11.00 | NOTIFY | 642 | 87% | Decision Tree leaf: n=642, confidence=87% |
+| stakes is High AND automation comfort > 4.17 AND privacy concern x visibility <= 3.67 AND 10.33 < personal risk index <= 11.33 | AUTO_EXECUTE | 45 | 87% | Decision Tree leaf: n=45, confidence=87% |
+| 4.50 < automation comfort <= 4.83 AND stakes concern x stakes > 3.17 AND 12.50 < personal risk index <= 13.67 | NOTIFY | 82 | 87% | Decision Tree leaf: n=82, confidence=87% |
+| ambiguity is High AND 3.83 < automation comfort <= 4.50 AND privacy concern > 2.83 AND 12.67 < personal risk index <= 13.67 | AUTO_EXECUTE | 22 | 86% | Decision Tree leaf: n=22, confidence=86% |
+| 2.17 < automation comfort <= 2.50 AND stakes concern > 4.17 AND clarity need <= 3.83 AND 5.00 < personal risk index <= 5.83 | AUTO_EXECUTE | 36 | 86% | Decision Tree leaf: n=36, confidence=86% |
+| automation comfort <= 1.50 AND undo concern > 3.17 AND clarity need > 3.50 AND personal risk index <= 0.83 | AUTO_EXECUTE | 42 | 86% | Decision Tree leaf: n=42, confidence=86% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility <= 1.83 AND 3.17 < personal risk index <= 3.50 | AUTO_EXECUTE | 21 | 86% | Decision Tree leaf: n=21, confidence=86% |
+| ambiguity is Low or Medium AND 3.17 < automation comfort <= 3.83 AND undo concern x irreversibility > 3.83 AND 14.33 < personal risk index <= 17.00 | ASK_FIRST | 108 | 85% | Decision Tree leaf: n=108, confidence=85% |
+| automation comfort <= 1.50 AND 0.83 < personal risk index <= 2.17 | AUTO_EXECUTE | 20 | 85% | Decision Tree leaf: n=20, confidence=85% |
+| automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND clarity need x ambiguity > 0.67 AND 17.33 < personal risk index <= 18.00 | NOTIFY | 20 | 85% | Decision Tree leaf: n=20, confidence=85% |
+| ambiguity is Low or Medium AND 3.83 < automation comfort <= 4.17 AND undo concern x irreversibility <= 3.17 AND 11.33 < personal risk index <= 13.67 | NOTIFY | 102 | 84% | Decision Tree leaf: n=102, confidence=84% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern > 4.67 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 25 | 84% | Decision Tree leaf: n=25, confidence=84% |
+| 1.50 < automation comfort <= 1.83 AND stakes concern > 3.17 AND 2.83 < personal risk index <= 3.17 | AUTO_EXECUTE | 62 | 84% | Decision Tree leaf: n=62, confidence=84% |
+| automation comfort <= 1.83 AND stakes concern > 3.17 AND clarity need <= 4.83 AND 5.00 < personal risk index <= 5.33 | NOTIFY | 31 | 84% | Decision Tree leaf: n=31, confidence=84% |
+| ambiguity is Low or Medium AND 2.50 < automation comfort <= 2.83 AND clarity need x ambiguity <= 4.17 AND 13.67 < personal risk index <= 14.33 | ASK_FIRST | 118 | 82% | Decision Tree leaf: n=118, confidence=82% |
+| ambiguity is Low or Medium AND 4.17 < automation comfort <= 4.50 AND 12.17 < personal risk index <= 13.67 | NOTIFY | 121 | 82% | Decision Tree leaf: n=121, confidence=82% |
+| automation comfort <= 1.17 AND stakes concern <= 3.17 AND privacy concern x visibility > 1.00 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 27 | 82% | Decision Tree leaf: n=27, confidence=82% |
+| 2.17 < automation comfort <= 2.50 AND undo concern > 2.83 AND clarity need <= 2.83 AND 5.83 < personal risk index <= 7.00 | NOTIFY | 27 | 82% | Decision Tree leaf: n=27, confidence=82% |
+| stakes is High AND automation comfort > 3.83 AND privacy concern > 2.83 AND undo concern x irreversibility > 5.00 AND 18.00 < personal risk index <= 19.17 | ASK_FIRST | 27 | 82% | Decision Tree leaf: n=27, confidence=82% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern <= 3.50 AND 3.17 < personal risk index <= 4.50 | AUTO_EXECUTE | 84 | 81% | Decision Tree leaf: n=84, confidence=81% |
+| 2.50 < automation comfort <= 3.17 AND stakes concern <= 3.17 AND clarity need <= 2.83 AND undo concern x irreversibility <= 3.50 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 79 | 81% | Decision Tree leaf: n=79, confidence=81% |
+| third-party visibility is Low or Medium AND automation comfort > 4.50 AND stakes concern x stakes > 3.17 AND 11.33 < personal risk index <= 12.50 | AUTO_EXECUTE | 73 | 81% | Decision Tree leaf: n=73, confidence=81% |
+| 2.50 < automation comfort <= 3.83 AND stakes concern x stakes <= 4.83 AND clarity need x ambiguity > 2.50 AND 13.00 < personal risk index <= 13.67 | NOTIFY | 320 | 80% | Decision Tree leaf: n=320, confidence=80% |
+| stakes is Low or Medium AND automation comfort > 4.17 AND privacy concern > 2.83 AND 10.33 < personal risk index <= 11.33 | AUTO_EXECUTE | 66 | 80% | Decision Tree leaf: n=66, confidence=80% |
+| ambiguity is Low or Medium AND 2.83 < automation comfort <= 3.83 AND undo concern > 2.50 AND privacy concern x visibility <= 3.83 AND 13.67 < personal risk index <= 14.33 | NOTIFY | 60 | 80% | Decision Tree leaf: n=60, confidence=80% |
+| 2.50 < automation comfort <= 3.17 AND privacy concern > 4.17 AND clarity need > 2.83 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 30 | 80% | Decision Tree leaf: n=30, confidence=80% |
+| 2.17 < automation comfort <= 2.50 AND stakes concern > 3.17 AND clarity need > 3.83 AND 5.00 < personal risk index <= 5.83 | AUTO_EXECUTE | 25 | 80% | Decision Tree leaf: n=25, confidence=80% |
+| ambiguity is High AND automation comfort <= 2.50 AND stakes concern <= 3.17 AND clarity need > 4.83 AND 13.67 < personal risk index <= 15.33 | ASK_FIRST | 34 | 79% | Decision Tree leaf: n=34, confidence=79% |
+| automation comfort > 3.83 AND undo concern <= 3.17 AND undo concern x irreversibility <= 4.67 AND clarity need x ambiguity <= 0.67 AND 14.67 < personal risk index <= 18.00 | NOTIFY | 94 | 79% | Decision Tree leaf: n=94, confidence=79% |
+| automation comfort <= 2.17 AND clarity need > 4.83 AND 5.00 < personal risk index <= 5.33 | AUTO_EXECUTE | 27 | 78% | Decision Tree leaf: n=27, confidence=78% |
+| automation comfort <= 2.17 AND privacy concern <= 2.50 AND clarity need <= 3.50 AND 5.33 < personal risk index <= 7.00 | NOTIFY | 22 | 77% | Decision Tree leaf: n=22, confidence=77% |
+| 2.17 < automation comfort <= 2.83 AND undo concern x irreversibility <= 4.17 AND privacy concern x visibility > 4.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 30 | 77% | Decision Tree leaf: n=30, confidence=77% |
+| automation comfort <= 2.17 AND clarity need > 3.50 AND 5.33 < personal risk index <= 7.00 | NOTIFY | 30 | 77% | Decision Tree leaf: n=30, confidence=77% |
+| 3.17 < automation comfort <= 3.83 AND undo concern <= 2.83 AND clarity need x ambiguity > 2.67 AND 8.83 < personal risk index <= 11.00 | NOTIFY | 47 | 77% | Decision Tree leaf: n=47, confidence=77% |
+| reversibility is Low AND stakes is High AND automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND 13.67 < personal risk index <= 14.67 | NOTIFY | 130 | 76% | Decision Tree leaf: n=130, confidence=76% |
+| third-party visibility is Low AND automation comfort <= 1.50 AND stakes concern x stakes > 1.33 AND 7.00 < personal risk index <= 11.00 | NOTIFY | 84 | 76% | Decision Tree leaf: n=84, confidence=76% |
+| reversibility is High AND 1.17 < automation comfort <= 1.50 AND privacy concern <= 3.17 AND stakes concern <= 3.50 AND 2.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 40 | 75% | Decision Tree leaf: n=40, confidence=75% |
+| automation comfort > 4.83 AND stakes concern x stakes <= 3.17 AND 13.33 < personal risk index <= 13.67 | AUTO_EXECUTE | 24 | 75% | Decision Tree leaf: n=24, confidence=75% |
+| automation comfort <= 1.17 AND undo concern > 3.17 AND clarity need > 2.83 AND privacy concern x visibility <= 1.00 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 20 | 75% | Decision Tree leaf: n=20, confidence=75% |
+| reversibility is Medium or High AND automation comfort > 3.83 AND undo concern x irreversibility <= 4.67 AND privacy concern x visibility <= 4.17 AND 13.67 < personal risk index <= 14.67 | NOTIFY | 20 | 75% | Decision Tree leaf: n=20, confidence=75% |
+| ambiguity is Low or Medium AND automation comfort <= 2.50 AND clarity need x ambiguity > 4.17 AND 13.67 < personal risk index <= 14.33 | ASK_FIRST | 47 | 74% | Decision Tree leaf: n=47, confidence=74% |
+| ambiguity is High AND 3.83 < automation comfort <= 4.50 AND privacy concern > 2.83 AND 11.33 < personal risk index <= 12.67 | AUTO_EXECUTE | 35 | 74% | Decision Tree leaf: n=35, confidence=74% |
+| ambiguity is Low or Medium AND 2.83 < automation comfort <= 3.83 AND undo concern <= 2.50 AND 13.67 < personal risk index <= 14.33 | ASK_FIRST | 35 | 74% | Decision Tree leaf: n=35, confidence=74% |
+| 1.83 < automation comfort <= 2.17 AND stakes concern <= 3.83 AND clarity need <= 4.83 AND 5.00 < personal risk index <= 5.33 | NOTIFY | 123 | 73% | Decision Tree leaf: n=123, confidence=73% |
+| ambiguity is Low AND automation comfort > 4.83 AND undo concern x irreversibility > 4.67 AND 15.83 < personal risk index <= 18.00 | NOTIFY | 37 | 73% | Decision Tree leaf: n=37, confidence=73% |
+| 1.17 < automation comfort <= 1.50 AND privacy concern > 3.17 AND clarity need > 2.83 AND 2.17 < personal risk index <= 3.17 | NOTIFY | 29 | 72% | Decision Tree leaf: n=29, confidence=72% |
+| 2.50 < automation comfort <= 2.83 AND undo concern > 1.83 AND undo concern x irreversibility <= 3.83 AND 6.00 < personal risk index <= 7.00 | AUTO_EXECUTE | 36 | 72% | Decision Tree leaf: n=36, confidence=72% |
+| 2.17 < automation comfort <= 2.50 AND undo concern > 2.83 AND clarity need > 2.83 AND 5.83 < personal risk index <= 7.00 | AUTO_EXECUTE | 21 | 71% | Decision Tree leaf: n=21, confidence=71% |
+| 2.50 < automation comfort <= 3.17 AND stakes concern > 3.17 AND clarity need <= 2.83 AND privacy concern x visibility > 4.00 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 21 | 71% | Decision Tree leaf: n=21, confidence=71% |
+| automation comfort <= 1.50 AND privacy concern x visibility <= 3.17 AND stakes concern x stakes <= 2.17 AND 11.00 < personal risk index <= 13.67 | ASK_FIRST | 34 | 71% | Decision Tree leaf: n=34, confidence=71% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility <= 1.83 AND 3.50 < personal risk index <= 5.00 | AUTO_EXECUTE | 20 | 70% | Decision Tree leaf: n=20, confidence=70% |
+| ambiguity is High AND automation comfort <= 1.50 AND stakes concern x stakes <= 1.33 AND 7.00 < personal risk index <= 11.00 | NOTIFY | 20 | 70% | Decision Tree leaf: n=20, confidence=70% |
+| automation comfort <= 1.83 AND stakes concern x stakes > 2.17 AND 11.00 < personal risk index <= 11.50 | ASK_FIRST | 61 | 69% | Decision Tree leaf: n=61, confidence=69% |
+| 1.50 < automation comfort <= 1.83 AND 2.83 < stakes concern <= 3.17 AND 2.83 < personal risk index <= 3.17 | AUTO_EXECUTE | 38 | 68% | Decision Tree leaf: n=38, confidence=68% |
+| 2.50 < automation comfort <= 3.83 AND stakes concern > 3.67 AND stakes concern x stakes > 4.83 AND 12.83 < personal risk index <= 13.67 | ASK_FIRST | 25 | 68% | Decision Tree leaf: n=25, confidence=68% |
+| automation comfort > 3.83 AND undo concern x irreversibility > 4.67 AND privacy concern x visibility > 4.33 AND 13.67 < personal risk index <= 15.83 | NOTIFY | 25 | 68% | Decision Tree leaf: n=25, confidence=68% |
+| 2.17 < automation comfort <= 2.83 AND clarity need <= 2.17 AND undo concern x irreversibility > 4.17 AND 3.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 28 | 68% | Decision Tree leaf: n=28, confidence=68% |
+| 3.17 < automation comfort <= 3.83 AND clarity need x ambiguity <= 2.67 AND 8.83 < personal risk index <= 9.17 | NOTIFY | 28 | 68% | Decision Tree leaf: n=28, confidence=68% |
+| 2.50 < automation comfort <= 3.17 AND stakes concern <= 3.17 AND clarity need <= 2.83 AND undo concern x irreversibility > 3.50 AND 5.00 < personal risk index <= 6.00 | AUTO_EXECUTE | 63 | 67% | Decision Tree leaf: n=63, confidence=67% |
+| ambiguity is Medium or High AND 3.17 < automation comfort <= 3.83 AND undo concern x irreversibility <= 2.17 AND 7.00 < personal risk index <= 8.83 | AUTO_EXECUTE | 30 | 67% | Decision Tree leaf: n=30, confidence=67% |
+| ambiguity is Medium or High AND 3.83 < automation comfort <= 4.17 AND undo concern x irreversibility > 4.67 AND 15.83 < personal risk index <= 18.00 | NOTIFY | 24 | 67% | Decision Tree leaf: n=24, confidence=67% |
+| 1.50 < automation comfort <= 1.83 AND stakes concern x stakes <= 2.17 AND 11.00 < personal risk index <= 13.67 | NOTIFY | 68 | 66% | Decision Tree leaf: n=68, confidence=66% |
+| ambiguity is Low or Medium AND 4.17 < automation comfort <= 4.50 AND 11.33 < personal risk index <= 12.17 | AUTO_EXECUTE | 35 | 66% | Decision Tree leaf: n=35, confidence=66% |
+| ambiguity is Low AND 3.17 < automation comfort <= 3.83 AND 7.67 < personal risk index <= 8.83 | NOTIFY | 86 | 65% | Decision Tree leaf: n=86, confidence=65% |
+| 2.17 < automation comfort <= 2.50 AND stakes concern <= 4.17 AND clarity need <= 2.17 AND 5.00 < personal risk index <= 5.83 | AUTO_EXECUTE | 51 | 65% | Decision Tree leaf: n=51, confidence=65% |
+| 2.50 < automation comfort <= 3.17 AND undo concern x irreversibility > 3.83 AND 6.00 < personal risk index <= 7.00 | NOTIFY | 31 | 64% | Decision Tree leaf: n=31, confidence=64% |
+| automation comfort <= 1.17 AND clarity need <= 2.83 AND privacy concern x visibility <= 1.00 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 39 | 64% | Decision Tree leaf: n=39, confidence=64% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility > 1.83 AND 3.50 < personal risk index <= 5.00 | NOTIFY | 25 | 64% | Decision Tree leaf: n=25, confidence=64% |
+| reversibility is Low or Medium AND 1.17 < automation comfort <= 1.50 AND privacy concern <= 3.17 AND stakes concern > 3.50 AND 2.17 < personal risk index <= 5.00 | NOTIFY | 22 | 64% | Decision Tree leaf: n=22, confidence=64% |
+| 2.50 < automation comfort <= 3.83 AND stakes concern > 3.67 AND stakes concern x stakes > 4.83 AND 11.00 < personal risk index <= 12.83 | NOTIFY | 65 | 63% | Decision Tree leaf: n=65, confidence=63% |
+| 4.50 < automation comfort <= 4.83 AND stakes concern x stakes <= 3.17 AND clarity need x ambiguity <= 3.50 AND 11.33 < personal risk index <= 13.67 | AUTO_EXECUTE | 83 | 63% | Decision Tree leaf: n=83, confidence=63% |
+| 1.50 < automation comfort <= 1.83 AND undo concern x irreversibility > 1.83 AND 3.17 < personal risk index <= 3.50 | AUTO_EXECUTE | 32 | 62% | Decision Tree leaf: n=32, confidence=62% |
+| reversibility is High AND 1.17 < automation comfort <= 1.50 AND privacy concern <= 3.17 AND stakes concern > 3.50 AND 2.17 < personal risk index <= 5.00 | AUTO_EXECUTE | 24 | 62% | Decision Tree leaf: n=24, confidence=62% |
+| ambiguity is High AND 2.83 < automation comfort <= 3.83 AND privacy concern <= 2.50 AND clarity need x ambiguity > 9.67 AND personal risk index > 13.67 | NOTIFY | 29 | 62% | Decision Tree leaf: n=29, confidence=62% |
+| third-party visibility is High AND automation comfort > 4.50 AND stakes concern x stakes > 3.17 AND 11.33 < personal risk index <= 12.50 | AUTO_EXECUTE | 79 | 62% | Decision Tree leaf: n=79, confidence=62% |
+| ambiguity is High AND automation comfort <= 2.50 AND stakes concern > 3.17 AND 13.67 < personal risk index <= 15.33 | NOTIFY | 23 | 61% | Decision Tree leaf: n=23, confidence=61% |
+| third-party visibility is Medium or High AND automation comfort <= 1.50 AND stakes concern x stakes > 1.33 AND 7.00 < personal risk index <= 11.00 | ASK_FIRST | 96 | 60% | Decision Tree leaf: n=96, confidence=60% |
+| 2.50 < automation comfort <= 3.17 AND undo concern <= 1.83 AND undo concern x irreversibility <= 3.83 AND 6.00 < personal risk index <= 7.00 | NOTIFY | 20 | 60% | Decision Tree leaf: n=20, confidence=60% |

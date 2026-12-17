@@ -14,7 +14,18 @@ def test_synthetic_covers_all_policies(small_preferences_and_participants):
 
 def test_synthetic_participants_have_distinct_archetypes(small_preferences_and_participants):
     _, participants = small_preferences_and_participants
-    assert set(participants["archetype"]) == {"conservative", "moderate", "automation_friendly"}
+    from src.data.synthetic import ARCHETYPES
+
+    assert set(participants["archetype"]) == set(ARCHETYPES)
+
+
+def test_synthetic_profile_scales_in_range(small_preferences_and_participants):
+    from src.features.encoding import PROFILE_FEATURES
+
+    prefs, participants = small_preferences_and_participants
+    for col in PROFILE_FEATURES:
+        assert participants[col].between(1, 5).all()
+        assert col in prefs.columns
 
 
 def test_higher_stakes_shifts_distribution_toward_ask_first():

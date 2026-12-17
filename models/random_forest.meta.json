@@ -1,0 +1,64 @@
+{
+  "name": "random_forest",
+  "trained_at_utc": "2026-12-17T12:36:17.812912+00:00",
+  "feature_columns": [
+    "reversibility",
+    "third_party_visibility",
+    "stakes",
+    "ambiguity",
+    "automation_comfort",
+    "undo_concern",
+    "privacy_concern",
+    "stakes_concern",
+    "clarity_need",
+    "undo_concern_x_irreversibility",
+    "privacy_concern_x_visibility",
+    "stakes_concern_x_stakes",
+    "clarity_need_x_ambiguity",
+    "personal_risk_index"
+  ],
+  "policy_order": [
+    "AUTO_EXECUTE",
+    "NOTIFY",
+    "ASK_FIRST"
+  ],
+  "sklearn_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "n_train": 39980,
+  "n_test": 10050,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+  },
+  "cv_f1_macro": 0.9054796093838554,
+  "test_metrics": {
+    "accuracy": 0.9181094527363184,
+    "precision_macro": 0.900099592642665,
+    "recall_macro": 0.9081128395312982,
+    "f1_macro": 0.903767661601429,
+    "f1_weighted": 0.9190538494804396,
+    "n_samples": 10050,
+    "unsafe_auto_rate": 0.028313016122689737
+  },
+  "train_accuracy": 0.9469984992496248,
+  "test_accuracy": 0.9181094527363184
+}

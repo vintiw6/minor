@@ -1,0 +1,49 @@
+{
+  "name": "decision_tree_baseline",
+  "trained_at_utc": "2026-12-17T12:35:44.757124+00:00",
+  "feature_columns": [
+    "reversibility",
+    "third_party_visibility",
+    "stakes",
+    "ambiguity"
+  ],
+  "policy_order": [
+    "AUTO_EXECUTE",
+    "NOTIFY",
+    "ASK_FIRST"
+  ],
+  "sklearn_params": {
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 4,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "n_train": 39980,
+  "n_test": 10050,
+  "best_params": {
+    "class_weight": null,
+    "max_depth": 4,
+    "min_samples_leaf": 5
+  },
+  "cv_f1_macro": 0.76499481904835,
+  "test_metrics": {
+    "accuracy": 0.8169154228855722,
+    "precision_macro": 0.786363906960922,
+    "recall_macro": 0.7919811068022032,
+    "f1_macro": 0.7885564807898536,
+    "f1_weighted": 0.8197701701913933,
+    "n_samples": 10050,
+    "unsafe_auto_rate": 0.08318407960199005
+  },
+  "train_accuracy": 0.797823911955978,
+  "test_accuracy": 0.8169154228855722
+}
